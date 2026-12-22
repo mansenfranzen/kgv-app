@@ -1,0 +1,45 @@
+{
+  "name": "Isolated GitHub CLI & uv Dev Container",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:latest": {},
+    "ghcr.io/devcontainers/features/git:latest": {},
+    "ghcr.io/devcontainers/features/github-cli:latest": {},
+    "ghcr.io/rocker-org/devcontainer-features/apt-packages:latest": {
+      "packages": "jq,curl,wget,less"
+    },
+    "ghcr.io/devcontainers-extra/features/uv:latest": {}
+  },
+  "mounts": [
+    "source=${devcontainerId}-creds,target=/home/vscode/.devcontainer-creds,type=volume"
+  ],
+  "containerEnv": {
+    "GH_CONFIG_DIR": "/home/vscode/.devcontainer-creds/gh",
+    "GIT_CONFIG_GLOBAL": "/home/vscode/.devcontainer-creds/gitconfig",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_ASKPASS": "",
+    "GIT_SSH_COMMAND": "ssh -o IdentityAgent=none",
+    "SSH_ASKPASS": "",
+    "SSH_AUTH_SOCK": ""
+  },
+  "remoteEnv": {
+    "GH_CONFIG_DIR": "/home/vscode/.devcontainer-creds/gh",
+    "GIT_CONFIG_GLOBAL": "/home/vscode/.devcontainer-creds/gitconfig",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_ASKPASS": "",
+    "GIT_SSH_COMMAND": "ssh -o IdentityAgent=none",
+    "SSH_ASKPASS": "",
+    "SSH_AUTH_SOCK": ""
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "git.terminalAuthentication": false,
+        "git.useIntegratedAskPass": false,
+        "github.gitAuthentication": false
+      }
+    }
+  },
+  "postStartCommand": "bash .devcontainer/setup-git.sh",
+  "remoteUser": "vscode"
+}
