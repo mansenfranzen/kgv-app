@@ -1,0 +1,50 @@
+# Fortschritt, Checkliste & Session-Historie
+
+## Hier weitermachen
+- **Modul:** `00-overview.md`
+- **Nächster Punkt:** `00.1` – Ausgangslage & Kernproblem
+- **Einstieg:** 1–2 kurze Fragen zu `Q-001` stellen.
+
+## Checkliste
+Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
+
+### 00 – Überblick (`00-overview.md`)
+- [ ] `00.1` Ausgangslage & Kernproblem
+- [ ] `00.2` Zielgruppe & Stakeholder
+- [ ] `00.3` Produktvision, Ziele & Erfolgskriterien
+- [ ] `00.4` Nicht-Ziele (Out of Scope)
+
+### 01 – User-Journeys & MVP (`01-user-journeys.md`)
+- [ ] `01.1` Benutzerrollen & Personas
+- [ ] `01.2` Kern-User-Journeys (je 1–2 Flows pro Schleife)
+- [ ] `01.3` MVP vs. Backlog
+- [ ] `01.4` Randfälle & Fehlerszenarien
+
+### 02 – Fachmodell & Daten (`02-domain-and-data.md`)
+- [ ] `02.1` Fachglossar
+- [ ] `02.2` Entitäten & Beziehungen (ER-Diagramm)
+- [ ] `02.3` Zustände & Lebenszyklen
+- [ ] `02.4` Fachregeln & Validierungen
+
+### 03 – UX & Screens (`03-ux-and-screens.md`)
+- [ ] `03.1` Informationsarchitektur & Navigation
+- [ ] `03.2` Zentrale Screens (je 1–2 pro Schleife)
+- [ ] `03.3` Interaktions-Flows (Mermaid)
+- [ ] `03.4` Endgeräte & Bedienbarkeit
+
+### 04 – Architektur & NFRs (`04-architecture-nfr.md`)
+- [ ] `04.1` Systemkontext & Plattform
+- [ ] `04.2` Auth, Rollen & Berechtigungen
+- [ ] `04.3` Schnittstellen & Integrationen
+- [ ] `04.4` NFRs (DSGVO, Sicherheit, Offline/Performance, Betrieb)
+- [ ] `04.5` Risiken & Annahmen
+
+### 05 – Review & Abnahme
+- [ ] `05.1` `open-questions.md` klären oder vertagen
+- [ ] `05.2` Konsistenz-Check über alle Module & `decisions.md`
+- [ ] `05.3` Finale Freigabe
+
+## Session-Historie
+| Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-23 | Setup | – | Modulares Spec-Setup, Mikro-Loop & Checkliste eingerichtet (`DEC-001`, `DEC-002`). | `spec/setup` |
