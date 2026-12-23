@@ -6,6 +6,7 @@ Dieses Verzeichnis ist die **Single Source of Truth** für die Spezifikation der
 
 | Modul | Datei | Inhalt | Status |
 | :--- | :--- | :--- | :--- |
+| **Pfad** | [progress.md](./progress.md) | **Checkliste, „Hier weitermachen“-Stand & Session-Historie** | Aktiv |
 | **00** | [00-overview.md](./00-overview.md) | Vision, Problemstellung, Zielgruppe, Ziele & Nicht-Ziele | Offen |
 | **01** | [01-user-journeys.md](./01-user-journeys.md) | Rollen, Kern-User-Journeys & MVP-Scope | Offen |
 | **02** | [02-domain-and-data.md](./02-domain-and-data.md) | Glossar, Fachmodell, Entitäten, Zustände & Fachregeln | Offen |
@@ -16,6 +17,7 @@ Dieses Verzeichnis ist die **Single Source of Truth** für die Spezifikation der
 
 ## Arbeiten mit dieser Spec
 
-1. Starte in Antigravity eine Konversation im Projekt **KGV-App-Spec** – der Fokus liegt pro Runde immer auf **einer kleinen, klar abgegrenzten Schleife** (z. B. ein Unterthema eines Moduls, gern auch mit `/grill-me`).
-2. Getroffene Festlegungen werden erst kurz gespiegelt und dann direkt im jeweiligen Modul sowie in [decisions.md](./decisions.md) festgehalten; Nebenthemen wandern nach [open-questions.md](./open-questions.md).
-3. **Am Ende jeder Session** werden alle Änderungen auf dem Arbeitsbranch mit einer aussagekräftigen Commit-Message (`docs(spec): ...`) committet und gepusht.
+1. Starte in Antigravity eine Konversation im Projekt **KGV-App-Spec** einfach mit *„bitte weitermachen“* oder *„fortführen“* (gern auch mit `/grill-me`). Der Agent liest [progress.md](./progress.md) und führt dich entlang der Checkliste in **kleinen Schleifen** weiter.
+2. Der Agent hält dich aktiv auf dem aktuellen Checklistenpunkt; Nebenthemen werden in [open-questions.md](./open-questions.md) geparkt, sofern es keinen guten Grund für eine Ausnahme gibt.
+3. Getroffene Festlegungen werden kurz gespiegelt und in den Modulen sowie [decisions.md](./decisions.md) festgehalten.
+4. **Am Ende jeder Session** werden [progress.md](./progress.md) (Checkliste + Historie) aktualisiert und alle Änderungen mit einer aussagekräftigen Commit-Message (`docs(spec): ...`) auf dem Arbeitsbranch committet und gepusht.

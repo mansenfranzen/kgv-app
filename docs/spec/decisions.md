@@ -32,3 +32,32 @@ Einzelne Themenblöcke lassen sich gezielt in kompakten Sessions bearbeiten, sau
 - Die Erarbeitung erfolgt streng iterativ in kleinen Schleifen (ein klar abgegrenztes Unterthema, 1–2 Fragen pro Runde, erst spiegeln, dann schreiben).
 - Jede Session mit Änderungen endet mit einem sauberen Commit inkl. sprechender Commit-Message (`docs(spec): ...`) auf dem Arbeitsbranch.
 - Anwendungscode wird erst geschrieben, wenn die relevanten Spec-Module abgestimmt sind.
+
+---
+
+## DEC-002: Geführter Spec-Pfad mit Checkliste, Session-Historie und Fokus-Moderation
+
+- **Datum:** 2026-12-23
+- **Status:** Akzeptiert
+- **Betroffene Module:** Alle (`docs/spec/progress.md`, `AGENTS.md`, `.agents/skills/spec-workshop/SKILL.md`)
+
+### Kontext
+
+Die Spec entsteht über viele kurze, zeitlich getrennte Sessions. Ein einfacher Einstieg (*„bitte weitermachen“*) und Schutz vor Themen-Abschweifungen sind entscheidend, damit die Spezifikation konsistent und ohne Reibungsverlust voranschreitet.
+
+### Entscheidung
+
+Mit `docs/spec/progress.md` wird eine zentrale Fortschritts-Checkliste (Punkte `00.1` bis `05.3`), ein expliziter „Hier weitermachen“-Stand und eine chronologische Session-Historie eingeführt. Der Agent moderiert den Dialog aktiv entlang dieser Checkliste, parkt Abschweifungen in `open-questions.md` und weicht nur bei explizitem, gut begründetem Anlass ab.
+
+### Begründung
+
+Jede neue Konversation kann sofort ohne Aufwärmphase fortsetzen, der Gesamtfortschritt bleibt jederzeit sichtbar und späte Detaildiskussionen blockieren keine frühen Grundsatzentscheidungen.
+
+### Verworfene Alternativen
+
+- **Freies, unmoderiertes Brainstorming pro Session:** Führt leicht zu Lücken, Wiederholungen und vorzeitigen Detaildiskussionen über UI oder Technik.
+
+### Konsequenzen & Folgeaufgaben
+
+- Vor jedem Session-Commit wird `docs/spec/progress.md` (Checkliste, nächster Schritt und Session-Historie) verpflichtend aktualisiert.
+- Bewusste Abweichungen vom Checklisten-Pfad werden kurz begründet und dokumentiert.
