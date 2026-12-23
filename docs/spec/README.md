@@ -16,6 +16,6 @@ Dieses Verzeichnis ist die **Single Source of Truth** für die Spezifikation der
 
 ## Arbeiten mit dieser Spec
 
-1. Starte in Antigravity eine Konversation im Projekt **KGV-App-Spec** (z. B. mit *"Lass uns am Modul 00 weiterarbeiten"* oder `/grill-me`).
-2. Getroffene Festlegungen werden direkt in den jeweiligen Modulen und in [decisions.md](./decisions.md) festgehalten.
-3. Noch offene Punkte wandern zunächst nach [open-questions.md](./open-questions.md).
+1. Starte in Antigravity eine Konversation im Projekt **KGV-App-Spec** – der Fokus liegt pro Runde immer auf **einer kleinen, klar abgegrenzten Schleife** (z. B. ein Unterthema eines Moduls, gern auch mit `/grill-me`).
+2. Getroffene Festlegungen werden erst kurz gespiegelt und dann direkt im jeweiligen Modul sowie in [decisions.md](./decisions.md) festgehalten; Nebenthemen wandern nach [open-questions.md](./open-questions.md).
+3. **Am Ende jeder Session** werden alle Änderungen auf dem Arbeitsbranch mit einer aussagekräftigen Commit-Message (`docs(spec): ...`) committet und gepusht.

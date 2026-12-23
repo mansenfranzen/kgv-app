@@ -29,4 +29,6 @@ Einzelne Themenblöcke lassen sich gezielt in kompakten Sessions bearbeiten, sau
 ### Konsequenzen & Folgeaufgaben
 
 - Jede Spec-Session startet mit einem kurzen Abgleich von `docs/spec/README.md`, `decisions.md` und `open-questions.md`.
+- Die Erarbeitung erfolgt streng iterativ in kleinen Schleifen (ein klar abgegrenztes Unterthema, 1–2 Fragen pro Runde, erst spiegeln, dann schreiben).
+- Jede Session mit Änderungen endet mit einem sauberen Commit inkl. sprechender Commit-Message (`docs(spec): ...`) auf dem Arbeitsbranch.
 - Anwendungscode wird erst geschrieben, wenn die relevanten Spec-Module abgestimmt sind.

@@ -10,53 +10,67 @@ description: >-
 
 Dieser Skill steuert die gemeinsame, schrittweise Erarbeitung der modularen App-Spezifikation unter `docs/spec/`.
 
-## 1. Session-Start (Immer zuerst ausführen)
+## 1. Session-Start (Kurz & fokussiert)
 
-1. Lies `docs/spec/README.md`, `docs/spec/decisions.md` und `docs/spec/open-questions.md` sowie das Modul, an dem gearbeitet werden soll.
-2. Gib eine kurze Status-Zusammenfassung (2–4 Sätze): Was ist bereits abgestimmt, welches Modul ist als Nächstes dran und welche offenen Fragen bestehen aktuell?
-3. Schlage den nächsten Themenblock vor oder steige direkt beim Wunschthema des Nutzers ein.
+1. Lies `docs/spec/README.md`, `docs/spec/decisions.md` und `docs/spec/open-questions.md` sowie das betroffene Modul.
+2. Gib eine **kurze Status-Zusammenfassung (max. 3 Sätze)**: aktueller Stand, offene Punkte und **genau ein konkreter Vorschlag für die nächste kleine Schleife**.
+3. Prüfe den aktuellen Git-Branch: Falls `main` aktiv ist, schlage vor dem ersten Schreiben einen passenden Arbeitsbranch (z. B. `spec/<thema>`) vor und lege ihn an.
 
-## 2. Regeln für den Dialog
+## 2. Der 4-Schritt-Mikro-Loop (Kleine Schleifen)
 
-- **Fokussierte Runden:** Stelle pro Antwort **maximal 1 bis 3 konkrete Fragen**. Keine langen Fragenkataloge auf einmal.
-- **Optionen mit Empfehlung:** Wo sinnvoll, biete 2–4 klare Optionen an und markiere eine begründete Empfehlung. Das erleichtert Entscheidungen im Dialog enorm.
-- **Konstruktiv hinterfragen:** Achte aktiv auf:
-  - **Nicht-Ziele** (Was gehört ausdrücklich *nicht* ins MVP?)
-  - **Edge Cases & Fehlerfälle** (Was passiert bei fehlenden Rechten, Konflikten, Offline-Nutzung, Abbrüchen?)
-  - **Widersprüche** zu früheren Festlegungen in `docs/spec/decisions.md`
-  - **Unklare Fachbegriffe** (im Glossar in `02-domain-and-data.md` schärfen)
-- **Keine Halluzinationen:** Erfinde keine Anforderungen stillschweigend. Wenn ein Punkt noch nicht spruchreif ist, schlage vor, ihn in `docs/spec/open-questions.md` zu parken.
+Arbeite immer in kurzen, überschaubaren Schleifen statt großer Entwürfe:
+
+1. **Kleinen Fokus vereinbaren:** Pro Schleife nur **ein einzelnes Unterthema** (z. B. „Problemstellung“, „Nicht-Ziele“, „Rolle Vorstand“ oder „Flow: Mitglieder einladen“). Alles, was den Fokus sprengt, sofort als `Q-XXX` in `docs/spec/open-questions.md` parken.
+2. **Kurzer Dialog (1–2 Fragen pro Runde):**
+   - Stelle pro Antwort **maximal 1 bis 2 konkrete Fragen** (nur in Ausnahmefällen 3).
+   - Biete wo sinnvoll **2–3 klare Optionen mit begründeter Empfehlung** an.
+   - Halte deine Antworten kurz und gesprächig – keine langen Monologe.
+   - Hinterfrage aktiv **Nicht-Ziele**, **Edge Cases**, **Widersprüche** zu `docs/spec/decisions.md` und unklare Begriffe.
+3. **Spiegeln & gezielt fortschreiben:**
+   - Fasse das Ergebnis der kleinen Runde in 3–6 Stichpunkten zusammen und hol dir ein kurzes Okay.
+   - Übernimm danach nur diesen konkret besprochenen Abschnitt in die passende Datei unter `docs/spec/` (inkl. `decisions.md`, `open-questions.md` und Status-Update in `README.md`).
+4. **Loop-Check-in:**
+   - Zeige kurz in 1–2 Sätzen, was aktualisiert wurde, und frage:
+     *„Passt das so – wollen wir noch eine kleine Schleife zu `<nächster Mini-Punkt>` drehen oder die Session jetzt committen?“*
 
 ## 3. Phasenplan der modularen Spec
 
-Arbeite die Module grundsätzlich in dieser Reihenfolge durch (Sprünge sind auf Wunsch des Nutzers jederzeit möglich):
+Die Module dienen als grobe Leitplanke – innerhalb jedes Moduls wird in mehreren kleinen Schleifen gearbeitet (Sprünge auf Wunsch des Nutzers sind jederzeit möglich):
 
 1. **Vision & Rahmen** → `docs/spec/00-overview.md`
-   - Ausgangslage, Problemstellung, Zielgruppe, Ziele, Nicht-Ziele, Erfolgskriterien.
+   - Schleifen z. B.: Problemstellung → Zielgruppe → Produktvision & Ziele → Nicht-Ziele & Erfolgskriterien.
 2. **Rollen, User-Journeys & MVP-Scope** → `docs/spec/01-user-journeys.md`
-   - Benutzerrollen/Personas, wichtigste End-to-End-Abläufe, Abgrenzung MVP vs. spätere Ausbaustufen.
+   - Schleifen z. B.: Rollen/Personas → je 1 Kern-User-Journey pro Schleife → MVP vs. Backlog.
 3. **Fachmodell & Daten** → `docs/spec/02-domain-and-data.md`
-   - Glossar, zentrale Entitäten, Beziehungen, Lebenszyklen/Zustände, Geschäftsregeln.
+   - Schleifen z. B.: Glossar → Kern-Entitäten & Beziehungen → Zustände/Lebenszyklen → Fachregeln.
 4. **UX, Screens & Interaktionen** → `docs/spec/03-ux-and-screens.md`
-   - Navigationsstruktur, zentrale Ansichten, kritische Interaktionen, Benutzer-Flows.
+   - Schleifen z. B.: Navigation → je 1 zentraler Screen/Flow pro Schleife → Geräte & Bedienbarkeit.
 5. **Architektur, NFRs & Risiken** → `docs/spec/04-architecture-nfr.md`
-   - Plattform/Geräte, Authentifizierung & Berechtigungen, Datenschutz/Sicherheit, Integrationen, Performance/Verfügbarkeit, Risiken.
+   - Schleifen z. B.: Plattform & Systemkontext → Auth & Rechte → Datenschutz/NFRs → Risiken.
 6. **Querschnitts-Review**
-   - Konsistenz zwischen allen Modulen prüfen, verbleibende Einträge in `open-questions.md` klären oder bewusst vertagen, Status in `docs/spec/README.md` aktualisieren.
+   - Widerspruchsprüfung über alle Module, Abbau von `open-questions.md`, finale Abnahme.
 
 ## 4. Vorlagen & Visualisierungen
 
-- Nutze bei der Strukturierung neuer Inhalte die Vorlagen:
+- Nutze bei Bedarf die Vorlagen:
   - [spec-template.md](./resources/spec-template.md) für Spec-Module
   - [decision-template.md](./resources/decision-template.md) für Einträge in `docs/spec/decisions.md`
-- Nutze **Mermaid-Diagramme** (`flowchart`, `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`) direkt in den Markdown-Dateien, sobald Abläufe, Datenbeziehungen oder Zustandsübergänge visuell klarer sind als Fließtext.
+- Nutze **Mermaid-Diagramme** (`flowchart`, `sequenceDiagram`, `erDiagram`, `stateDiagram-v2`) gezielt dort, wo sie einen Ablauf oder ein Datenmodell in einer Schleife klarer machen als Text.
 
-## 5. Dokumente aktuell halten & Session abschließen
+## 5. Session-Abschluss (Verpflichtender Commit)
 
-- Aktualisiere nach jedem abgeschlossenen Themenblock (oder auf Zuruf) die betroffene Datei unter `docs/spec/` sowie die Status-Tabelle in `docs/spec/README.md` (`Offen` → `In Arbeit` → `Abgestimmt`).
-- Dokumentiere jede wesentliche Produkt- oder Architekturentscheidung mit ID (`DEC-001`, `DEC-002`, ...) in `docs/spec/decisions.md`.
-- Pflege neue offene Punkte mit ID (`Q-001`, `Q-002`, ...) in `docs/spec/open-questions.md` und markiere geklärte Fragen als erledigt (mit Verweis auf das Ziel-Dokument oder die Entscheidung).
-- Schließe jede Session mit einer kurzen Zusammenfassung ab:
-  1. Was wurde neu festgehalten oder geändert?
-  2. Welche offenen Fragen warten auf die nächste Runde?
-  3. Angebot, den aktuellen Stand zu committen und auf GitHub zu pushen.
+Sobald der Nutzer eine Session beendet (z. B. *„Reicht für heute“*, *„Committen“*, *„Fertig für diese Runde“*) oder den Check-in mit Commit bestätigt:
+
+1. **Konsistenz prüfen:** Sicherstellen, dass `docs/spec/README.md` (Status: `Offen` / `In Arbeit` / `Abgestimmt`), `docs/spec/decisions.md` (`DEC-XXX`) und `docs/spec/open-questions.md` (`Q-XXX`) zum geänderten Stand passen.
+2. **Gezielt committen:** Alle Session-Änderungen auf dem aktuellen Arbeitsbranch (niemals unaufgefordert auf `main`) mit einer sprechenden Commit-Message committen:
+   ```text
+   docs(spec): <prägnante Zusammenfassung der Session>
+
+   - <Was wurde in welchem Modul ergänzt/geschärft?>
+   - <Neue Entscheidungen: DEC-XXX (falls vorhanden)>
+   - <Geklärte/neue offene Fragen: Q-XXX (falls vorhanden)>
+   ```
+3. **Pushen & Abschluss-Überblick:** Den Branch auf `origin` pushen (sofern Remote verbunden) und dem Nutzer kurz melden:
+   - Branch & Commit-Message (inkl. Kurz-Hash),
+   - geänderte Dateien,
+   - konkreter Vorschlag für die nächste kleine Schleife.
