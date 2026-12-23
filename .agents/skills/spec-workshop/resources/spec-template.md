@@ -1,34 +1,14 @@
-# <Titel des Spec-Moduls>
+# <Modultitel>
 
 - **Status:** Offen | In Arbeit | Abgestimmt
-- **Letzte Aktualisierung:** YYYY-MM-DD
-- **Verwandte Entscheidungen:** (z. B. `DEC-001`)
-
-## Ziel dieses Moduls
-
-Kurze Beschreibung, welche Fragen dieses Dokument verbindlich beantwortet.
+- **Stand:** YYYY-MM-DD
+- **Entscheidungen:** –
 
 ## Kerninhalte
+- <konkrete, prüfbare Aussagen; Tabellen/Mermaid bei Bedarf>
 
-### <Unterthema 1>
-
-- Konkrete, überprüfbare Aussagen statt vager Wünsche.
-- Wo hilfreich, Tabellen oder Mermaid-Diagramme nutzen.
-
-### <Unterthema 2>
-
-...
-
-## Randfälle & Grenzen (Edge Cases)
-
-- Welche Sonderfälle oder Fehlerzustände müssen berücksichtigt werden?
-- Was ist explizit **nicht** Bestandteil dieses Moduls?
-
-## Akzeptanzkriterien / Prüfpunkte
-
-- [ ] Kriterium 1
-- [ ] Kriterium 2
+## Randfälle & Grenzen
+- <Edge Cases / Out of Scope>
 
 ## Offene Punkte
-
-Verweise auf relevante IDs in `docs/spec/open-questions.md` (z. B. `Q-001`).
+- Verweise auf `Q-XXX` in `docs/spec/open-questions.md`
