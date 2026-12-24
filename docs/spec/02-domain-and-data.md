@@ -6,7 +6,7 @@
 
 ## 1. Fachglossar
 
-| Begriff | Bedeutung im Kontext der KGV-App |
+| Begriff | Bedeutung im Kontext von BeetGeflüster |
 | :--- | :--- |
 | _TBD_ | _Noch zu definieren_ |
 

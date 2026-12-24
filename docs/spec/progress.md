@@ -1,9 +1,9 @@
 # Fortschritt, Checkliste & Session-Historie
 
 ## Hier weitermachen
-- **Modul:** `00-overview.md`
-- **Nächster Punkt:** `00.3` – Produktvision, Ziele & Erfolgskriterien
-- **Einstieg:** 1–2 kurze Fragen zu Produktvision (inkl. Arbeitstitel vs. Vision), Top-Zielen (inkl. edukativem Ziel) und konkreten Erfolgskriterien stellen.
+- **Modul:** `01-user-journeys.md`
+- **Nächster Punkt:** `01.1` – Benutzerrollen & Personas
+- **Einstieg:** 1–2 gezielte Fragen zu konkreten Benutzerrollen (MVP vs. später) und 2–3 typischen Personas (Einsteiger & ambitionierter Hobbygärtner) stellen.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
@@ -11,8 +11,8 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ### 00 – Überblick (`00-overview.md`)
 - [x] `00.1` Ausgangslage & Kernproblem
 - [x] `00.2` Zielgruppe & Stakeholder
-- [ ] `00.3` Produktvision, Ziele & Erfolgskriterien
-- [ ] `00.4` Nicht-Ziele (Out of Scope)
+- [x] `00.3` Produktvision, Ziele & Erfolgskriterien
+- [x] `00.4` Nicht-Ziele (Out of Scope)
 
 ### 01 – User-Journeys & MVP (`01-user-journeys.md`)
 - [ ] `01.1` Benutzerrollen & Personas
@@ -47,6 +47,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-24 | Überblick (`00`) | `00.3`, `00.4` | Vision, Ziele, Erfolgskriterien, Nicht-Ziele & Arbeitstitel *BeetGeflüster* abgeschlossen; Modul `00` abgestimmt (`DEC-005`, `DEC-006`). | `spec/00-overview` |
 | 2026-12-24 | Überblick (`00`) | `00.2` | Zielgruppe & Stakeholder sowie zeitliche Dimension in `00-overview.md` ergänzt; `DEC-004` festgehalten, `Q-001` geschlossen. | `spec/00-overview` |
 | 2026-12-24 | Überblick (`00`) | `00.1` | Ausgangslage & Kernproblem inkl. edukativem Fokus in `00-overview.md` festgehalten (`DEC-003`). | `spec/00-overview` |
 | 2026-12-23 | Setup | – | Modulares Spec-Setup, Mikro-Loop & Checkliste eingerichtet (`DEC-001`, `DEC-002`). | `spec/setup` |

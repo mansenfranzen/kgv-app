@@ -1,4 +1,4 @@
-# AGENTS.md – KGV-App (Spezifikationsphase)
+# AGENTS.md – BeetGeflüster (Spezifikationsphase)
 
 ## Verbindliche Regeln
 - **Spec-First:** Keinen Anwendungscode schreiben, bis die Spec (oder ein Meilenstein) explizit freigegeben ist.

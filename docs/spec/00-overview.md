@@ -1,12 +1,12 @@
 # 00 – Überblick & Produktvision
 
-- **Status:** In Arbeit
+- **Status:** Abgestimmt
 - **Letzte Aktualisierung:** 2026-12-24
-- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`
+- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`
 
 ## 1. Ausgangslage & Problemstellung
 
-- **Kontext & Abgrenzung:** Trotz des Arbeitstitels *„KGV-App“* richtet sich die Anwendung nicht an Kleingartenvereine, sondern an individuelle Gartenbesitzer – unabhängig davon, ob es sich um einen Kleingarten oder einen beliebigen privaten Garten handelt (siehe `DEC-003`).
+- **Kontext & Abgrenzung:** Trotz des ursprünglichen Projekt-/Repository-Namens *„KGV-App“* (neuer Arbeitstitel: **BeetGeflüster**, siehe `DEC-005`) richtet sich die Anwendung nicht an Kleingartenvereine, sondern an individuelle Gartenbesitzer – unabhängig davon, ob es sich um einen Kleingarten oder einen beliebigen privaten Garten handelt (siehe `DEC-003`).
 - **Überblicksverlust im Jahresverlauf:** In einem vielfältigen Garten mit vielen verschiedenen Pflanzen, Gewächsen und Objekten geht leicht der Überblick verloren, welche Pflegemaßnahmen wann im Jahr anstehen. Die Anforderungen unterscheiden sich stark je nach Art (z. B. Pflanz- und Erziehungsschnitt, Mulchen, Kleberinge anbringen, Umgraben, Düngen, Bewässerung).
 - **Hohe Kontext- und Zielabhängigkeit:** Sinnvolle Pflege- und Gestaltungsentscheidungen hängen nicht nur von der einzelnen Pflanze ab, sondern auch vom Zusammenspiel im Garten, von lokalen Gegebenheiten (Bodenverhältnisse, Witterung) und von persönlichen Gartenzielen – etwa ein naturnaher, insektenfreundlicher Garten mit ganzjähriger Blüte, ein hoher Ertrag oder ein pflegeleichter Rückzugsraum.
 - **Zeitliche Dimension:** Ein Garten ist kein statischer Zustand, sondern verändert sich über Saisons und Jahre hinweg (z. B. Folgekulturen auf Beeten, durchgeführte Pflege- und Schnittmaßnahmen, Entwicklung von Pflanzen, Krankheitsverläufe). Ohne zeitliche Historie fehlt zentraler Kontext für spätere Entscheidungen.
@@ -18,7 +18,7 @@
 
 ## 2. Produktvision
 
-_Noch zu erarbeiten im Spec-Workshop._
+> *„Ein lebendiger digitaler Zwilling für den eigenen Garten, der Bestand und Entwicklung im zeitlichen Verlauf über Saisons und Jahre hinweg festhält, im Dialog konkrete und zielorientierte nächste Schritte empfiehlt – und dabei stets verständlich erklärt, warum Maßnahmen wirken und wie die Natur im Garten zusammenspielt.“*
 
 ## 3. Zielgruppe & Stakeholder
 
@@ -37,11 +37,27 @@ _Noch zu erarbeiten im Spec-Workshop._
 
 ## 4. Ziele & Erfolgskriterien
 
-_Noch zu erarbeiten im Spec-Workshop._
+### Produktziele
+1. **Einfache Inventarisierung, Kartierung & zeitliche Abbildung:** Bestand, Objekte und die Entwicklung des eigenen Gartens über Saisons und Jahre hinweg niedrigschwellig digital erfassen – inklusive einfacher georeferenzierter 2D-Flächen und optionaler Höhen-/Z-Ebenen (`DEC-006`).
+2. **Kontext- & zielbezogene Orientierung im Dialog:** Priorisierte, konkrete nächste Schritte erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Boden-/Witterungsverhältnisse und persönliche Gartenziele (z. B. naturnah/insektenfreundlich, hoher Ertrag, pflegeleichter Rückzugsraum).
+3. **Edukatives „Warum“-Verständnis:** Jede dokumentierte oder vorgeschlagene Maßnahme vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge.
+4. **Übertragbarkeit als Multi-User-Produkt:** Langfristig offen für Einsteiger und ambitionierte Hobbygärtner mit ihren eigenen Gärten (`DEC-004`).
+
+### Erfolgskriterien (nach der ersten Gartensaison)
+- **Geringe Erfassungshürde:** Ein typischer Garten (oder ein erster Teilbereich) lässt sich zügig und ohne Frust inventarisieren und im Alltag aktuell halten.
+- **Echter Alltagsnutzen:** Die App wird über eine gesamte Saison hinweg regelmäßig als erste Anlaufstelle für die Frage *„Was steht als Nächstes an?“* genutzt.
+- **Spürbarer Lerneffekt:** Durch die konsequenten „Warum“-Erklärungen bleiben Maßnahmen und Zusammenhänge im eigenen Garten nachhaltig im Gedächtnis und vertiefen das eigene Verständnis spürbar.
 
 ## 5. Nicht-Ziele (Out of Scope)
 
-_Noch zu erarbeiten im Spec-Workshop._
+- **Keine Vereinsverwaltung:** Keine Funktionen für Kleingartenvereine/Vorstände wie Mitglieder-, Pacht-, Zähler- oder Beitragsverwaltung (`DEC-003`).
+- **Kein Erwerbsgartenbau / keine kommerzielle Landwirtschaft:** Keine Ausrichtung auf professionelle landwirtschaftliche Betriebe oder gewerbliche Landschaftspflege.
+- **Kein Social Network / keine Community-Plattform:** Kein öffentlicher Feed, keine sozialen Profile, keine Nachbarschafts-Tauschbörse.
+- **Kein Shop / E-Commerce:** Kein integrierter Verkauf von Saatgut, Pflanzen, Dünger oder Gartenzubehör.
+- **Keine komplexe CAD-/3D-Konstruktions- oder Vermessungssoftware:** Keine bautechnische Architektur-/CAD-Suite – **ausdrücklich im Scope** bleibt jedoch eine einfache, intuitive georeferenzierte 2D-Kartierung (Kreis, Oval, Rechteck, Freiform auf Geo-Koordinaten) mit optionalen Höhen-/Z-Ebenen für räumliche Überlagerungen wie Baumkrone über Bodendeckern, Hochbeete oder Kräuterspiralen (`DEC-006`).
+- **Keine Smart-Garden-/IoT-Hardware-Steuerung (im Kern/MVP):** Keine direkte Ansteuerung von Bewässerungsventilen oder Bodensensoren.
+- **Keine rechtlich verbindliche Pflanzenschutz-Freigabe:** Keine rechtsverbindliche Beratung zu chemischen Pflanzenschutzmitteln; Fokus liegt auf naturnaher Orientierung und verständlicher Aufklärung.
+- **Keine Mehrpersonen-Kollaboration im MVP:** Gemeinsames Pflegen desselben Gartens durch mehrere Nutzer folgt erst nach dem MVP, wird aber architektonisch mitgedacht (`DEC-004`).
 
 ## 6. Offene Punkte
 

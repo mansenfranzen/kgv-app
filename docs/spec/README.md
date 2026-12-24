@@ -1,11 +1,11 @@
-# KGV-App – Spezifikation
+# BeetGeflüster – Spezifikation
 
 Single Source of Truth unter `docs/spec/`. Ablauf über `.agents/skills/spec-workshop/SKILL.md`.
 
 | Bereich | Datei | Inhalt | Status |
 | :--- | :--- | :--- | :--- |
 | **Pfad** | [progress.md](./progress.md) | Checkliste, nächster Schritt & Session-Historie | Aktiv |
-| **00** | [00-overview.md](./00-overview.md) | Problem, Vision, Zielgruppe, Ziele, Nicht-Ziele | In Arbeit |
+| **00** | [00-overview.md](./00-overview.md) | Problem, Vision, Zielgruppe, Ziele, Nicht-Ziele | Abgestimmt |
 | **01** | [01-user-journeys.md](./01-user-journeys.md) | Rollen, User-Journeys, MVP-Scope | Offen |
 | **02** | [02-domain-and-data.md](./02-domain-and-data.md) | Glossar, Entitäten, Zustände, Fachregeln | Offen |
 | **03** | [03-ux-and-screens.md](./03-ux-and-screens.md) | Navigation, Screens, Interaktionen, Flows | Offen |
