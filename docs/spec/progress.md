@@ -2,15 +2,15 @@
 
 ## Hier weitermachen
 - **Modul:** `00-overview.md`
-- **Nächster Punkt:** `00.2` – Zielgruppe & Stakeholder
-- **Einstieg:** 1–2 kurze Fragen zu Hauptnutzern, Erfahrungslevel und weiteren Beteiligten stellen (restlicher Teil von `Q-001`).
+- **Nächster Punkt:** `00.3` – Produktvision, Ziele & Erfolgskriterien
+- **Einstieg:** 1–2 kurze Fragen zu Produktvision (inkl. Arbeitstitel vs. Vision), Top-Zielen (inkl. edukativem Ziel) und konkreten Erfolgskriterien stellen.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
 
 ### 00 – Überblick (`00-overview.md`)
 - [x] `00.1` Ausgangslage & Kernproblem
-- [ ] `00.2` Zielgruppe & Stakeholder
+- [x] `00.2` Zielgruppe & Stakeholder
 - [ ] `00.3` Produktvision, Ziele & Erfolgskriterien
 - [ ] `00.4` Nicht-Ziele (Out of Scope)
 
@@ -47,5 +47,6 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-24 | Überblick (`00`) | `00.2` | Zielgruppe & Stakeholder sowie zeitliche Dimension in `00-overview.md` ergänzt; `DEC-004` festgehalten, `Q-001` geschlossen. | `spec/00-overview` |
 | 2026-12-24 | Überblick (`00`) | `00.1` | Ausgangslage & Kernproblem inkl. edukativem Fokus in `00-overview.md` festgehalten (`DEC-003`). | `spec/00-overview` |
 | 2026-12-23 | Setup | – | Modulares Spec-Setup, Mikro-Loop & Checkliste eingerichtet (`DEC-001`, `DEC-002`). | `spec/setup` |
