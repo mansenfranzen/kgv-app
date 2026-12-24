@@ -2,8 +2,8 @@
 
 ## Hier weitermachen
 - **Modul:** `01-user-journeys.md`
-- **Nächster Punkt:** `01.1` – Benutzerrollen & Personas
-- **Einstieg:** 1–2 gezielte Fragen zu konkreten Benutzerrollen (MVP vs. später) und 2–3 typischen Personas (Einsteiger & ambitionierter Hobbygärtner) stellen.
+- **Nächster Punkt:** `01.2` – Kern-User-Journeys (je 1–2 Flows pro Schleife)
+- **Einstieg:** Zuerst die 4–5 wichtigsten Kern-Journeys im Überblick abstimmen und dann mit Journey 1 (Garten anlegen, georeferenziert kartieren & erste Pflanzen/Elemente erfassen) starten.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
@@ -15,7 +15,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 - [x] `00.4` Nicht-Ziele (Out of Scope)
 
 ### 01 – User-Journeys & MVP (`01-user-journeys.md`)
-- [ ] `01.1` Benutzerrollen & Personas
+- [x] `01.1` Benutzerrollen & Personas
 - [ ] `01.2` Kern-User-Journeys (je 1–2 Flows pro Schleife)
 - [ ] `01.3` MVP vs. Backlog
 - [ ] `01.4` Randfälle & Fehlerszenarien
@@ -47,6 +47,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-24 | User-Journeys (`01`) | `01.1` | Benutzerrollen (Owner, Mit-Gärtner, Helfer) & Kern-Personas (*Lena*, *Markus*) in `01-user-journeys.md` festgehalten. | `spec/01-user-journeys` |
 | 2026-12-24 | Überblick (`00`) | `00.3`, `00.4` | Vision, Ziele, Erfolgskriterien, Nicht-Ziele & Arbeitstitel *BeetGeflüster* abgeschlossen; Modul `00` abgestimmt (`DEC-005`, `DEC-006`). | `spec/00-overview` |
 | 2026-12-24 | Überblick (`00`) | `00.2` | Zielgruppe & Stakeholder sowie zeitliche Dimension in `00-overview.md` ergänzt; `DEC-004` festgehalten, `Q-001` geschlossen. | `spec/00-overview` |
 | 2026-12-24 | Überblick (`00`) | `00.1` | Ausgangslage & Kernproblem inkl. edukativem Fokus in `00-overview.md` festgehalten (`DEC-003`). | `spec/00-overview` |
