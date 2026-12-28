@@ -1,22 +1,22 @@
 # Fortschritt, Checkliste & Session-Historie
 
 ## Hier weitermachen
-- **Modul:** `00-overview.md`
-- **Nächster Punkt:** `00.1` – Ausgangslage & Kernproblem
-- **Einstieg:** 1–2 kurze Fragen zu `Q-001` stellen.
+- **Modul:** `01-user-journeys.md`
+- **Nächster Punkt:** `01.3` – MVP vs. Backlog
+- **Einstieg:** Auf Basis von `J1`–`J5` gezielt abgrenzen, welche Kernfunktionen ins MVP gehören (und wie z. B. Planungsmodus, Zeit-Animation, Foto-Erkennung und Z-Ebenen zwischen MVP und Ausbaustufen geschnitten werden).
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
 
 ### 00 – Überblick (`00-overview.md`)
-- [ ] `00.1` Ausgangslage & Kernproblem
-- [ ] `00.2` Zielgruppe & Stakeholder
-- [ ] `00.3` Produktvision, Ziele & Erfolgskriterien
-- [ ] `00.4` Nicht-Ziele (Out of Scope)
+- [x] `00.1` Ausgangslage & Kernproblem
+- [x] `00.2` Zielgruppe & Stakeholder
+- [x] `00.3` Produktvision, Ziele & Erfolgskriterien
+- [x] `00.4` Nicht-Ziele (Out of Scope)
 
 ### 01 – User-Journeys & MVP (`01-user-journeys.md`)
-- [ ] `01.1` Benutzerrollen & Personas
-- [ ] `01.2` Kern-User-Journeys (je 1–2 Flows pro Schleife)
+- [x] `01.1` Benutzerrollen & Personas
+- [x] `01.2` Kern-User-Journeys (je 1–2 Flows pro Schleife)
 - [ ] `01.3` MVP vs. Backlog
 - [ ] `01.4` Randfälle & Fehlerszenarien
 
@@ -47,4 +47,9 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | User-Journeys (`01`) | `01.2` | Alle 5 Kern-User-Journeys (`J1`–`J5`) in `01-user-journeys.md` festgelegt (hybride Inventarisierung, explizite Maßnahmenermittlung → To-Do → Chronologie, Zeit-Animation, Planungsmodus, Erkennen & Akuthilfe). | `spec/01-user-journeys` |
+| 2026-12-24 | User-Journeys (`01`) | `01.1` | Benutzerrollen (Owner, Mit-Gärtner, Helfer) & Kern-Personas (*Lena*, *Markus*) in `01-user-journeys.md` festgehalten. | `spec/01-user-journeys` |
+| 2026-12-24 | Überblick (`00`) | `00.3`, `00.4` | Vision, Ziele, Erfolgskriterien, Nicht-Ziele & Arbeitstitel *BeetGeflüster* abgeschlossen; Modul `00` abgestimmt (`DEC-005`, `DEC-006`). | `spec/00-overview` |
+| 2026-12-24 | Überblick (`00`) | `00.2` | Zielgruppe & Stakeholder sowie zeitliche Dimension in `00-overview.md` ergänzt; `DEC-004` festgehalten, `Q-001` geschlossen. | `spec/00-overview` |
+| 2026-12-24 | Überblick (`00`) | `00.1` | Ausgangslage & Kernproblem inkl. edukativem Fokus in `00-overview.md` festgehalten (`DEC-003`). | `spec/00-overview` |
 | 2026-12-23 | Setup | – | Modulares Spec-Setup, Mikro-Loop & Checkliste eingerichtet (`DEC-001`, `DEC-002`). | `spec/setup` |
