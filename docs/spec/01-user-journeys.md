@@ -1,8 +1,8 @@
 # 01 – Rollen, User-Journeys & MVP-Scope
 
-- **Status:** In Arbeit
+- **Status:** Abgestimmt
 - **Letzte Aktualisierung:** 2026-12-28
-- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`
+- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-007`, `DEC-008`
 
 ## 1. Benutzerrollen & Personas
 
@@ -87,19 +87,65 @@
   4. **Rückfluss bei Symptomen & Akuthilfe:** Foto und Befund werden direkt in der **Element-Chronologie** gespeichert. Vorgeschlagene naturnahe Handlungsoptionen enthalten eine verständliche „Warum“-Erklärung sowie den klaren Hinweis, dass es sich nicht um eine rechtsverbindliche Pflanzenschutz-Freigabe handelt, und können selektiv in die **To-Do-Liste** übernommen werden. *(Automatisch vorgeschlagene Nachbeobachtungs-To-Dos wie „In 5 Tagen erneut prüfen“ sind als spätere Ausbaustufe nach dem MVP vorgemerkt.)*
 - **Ergebnis:** Einsteiger wie *Lena* bauen ihren Garten-Zwilling ohne Fachwissen sicher aus; akute Probleme werden naturnah, nachvollziehbar und lückenlos im Verlauf dokumentiert.
 
-## 3. MVP-Scope vs. Spätere Ausbaustufen
+## 3. MVP-Scope vs. Spätere Ausbaustufen (`DEC-007`)
 
 ### Im MVP enthalten
 
-- _Noch offen_
+- **Local-First & expliziter Cloud-Sync (`DEC-008`):** Alle eigenen Garten-, Karten-, Foto-, To-Do- und Chronologiedaten werden primär lokal auf dem Endgerät gespeichert und sind vollständig offline nutzbar. Bei bestehender Internetverbindung kann der aktuelle lokale Stand explizit mit der Cloud synchronisiert werden; externe API-Dienste (LLM, Wetter, Pflanzendatenbanken) schalten bei Online-Verbindung Zusatzfunktionen frei.
+- **Multi-User & Owner-Rolle (`DEC-004`):** Registrierung/Login (für Cloud-Sync) sowie Verwaltung eines oder mehrerer eigener Gärten in der Rolle *Gartenbesitzer (Owner)*. (Datenmodell und Architektur werden bereits für spätere gemeinsame Gärten vorbereitet.)
+- **Hybride Garten-Inventarisierung (`J1`):**
+  - Minimaler Pflicht-Start (Gartenname, Geo-Standort bzw. grober Umriss auf der Karte nach `DEC-006`, 1–2 Gartenziele) und optionale Standortfaktoren (Bodenart, Sonne/Schatten, Wasserverfügbarkeit).
+  - Flexible Erfassung von Bereichen & Pflanzen entweder direkt als einfache 2D-Formen (Kreis, Oval, Rechteck, Freiform) auf der Karte **oder** schnell per Dialog/Liste/Foto ohne finale Verortung, jederzeit verfeinerbar.
+  - **Z-Ebenen (MVP-Schnitt):** Einfaches, optionales Schicht-/Höhen-Attribut am Element (z. B. *Boden / Strauch / Baumkrone / Erhöht*), damit vertikale Überlagerungen fachlich und im Dialog berücksichtigt werden können.
+- **Maßnahmenermittlung & dialogische Beratung (`J2`, Basis-Beratung aus `J4`):**
+  - Expliziter Auslöser (*„Maßnahmen ermitteln“*) sowie jederzeit freier Dialog mit *BeetGeflüster* (Online-Funktion).
+  - Kontextbezogene Auswertung auf Basis von Bestand (inkl. Schicht-Attribut), Chronologie, Standortfaktoren, aktuellem/kommendem Wetter am Geo-Standort sowie Gartenzielen.
+  - Priorisierte Empfehlungen mit verständlicher edukativer „Warum“-Erklärung und selektiver Übernahme in die To-Do-Liste.
+  - Dialogische Beratung zu Saisonplanung, Folgekulturen, Mischkultur und Neupflanzungen auf Basis von Bestand & Chronologie (ohne eigene Karten-Planungsebene).
+- **To-Dos & Chronologie (`J3`):**
+  - To-Do-Liste für übernommene Vorschläge und eigene manuelle Aufgaben mit Element-/Bereichs-Verknüpfung (vollständig offline nutzbar).
+  - Abhaken erzeugt automatisch einen datierten Chronologie-Eintrag (optional mit Notiz, Abweichung oder Foto); zusätzlich jederzeit spontane Dokumentation von Beobachtungen, Fotos, Ernten und Maßnahmen.
+  - Strukturierte Chronologie-Ansicht (Liste/Verlauf) pro Element und für den gesamten Garten.
+- **Foto-Erkennung & Akuthilfe (`J5`):**
+  - Foto-Upload (ein oder mehrere Fotos) und Beschreibung zur Pflanzenerkennung sowie zur Einordnung von Symptomen, Schäden und Schädlingen (Online-Analyse; Fotos am Element selbst können auch offline abgelegt werden).
+  - Dialogische Rückmeldung mit transparenter Unsicherheit, Verwechslungshinweisen (z. B. giftige Pflanzen) und gezielten Rückfragen.
+  - 1-Klick-Übernahme bzw. Verfeinerung erkannter Pflanzen im Bestand sowie Speicherung von Foto & Befund in der Element-Chronologie.
+  - Naturnahe Handlungsoptionen mit „Warum“-Erklärung, klarem Hinweis (keine rechtsverbindliche Pflanzenschutz-Freigabe) und selektiver Übernahme in die To-Do-Liste.
 
 ### Bewusst nach dem MVP (Backlog)
 
-- _Noch offen_
+- **Umschaltbarer Karten-Planungsmodus (`J4`):** Visuelle Planungsebene getrennt vom Ist-Bestand mit Status *„Geplant“*, Ziel-Zeitraum (z. B. *Frühjahr 2027*), prüfender Planung auf der Karte und nahtloser Übernahme in den aktiven Bestand *(Ausbaustufe 1)*.
+- **Visuelle Z-Ebenen-Steuerung auf der Karte (`DEC-006`):** Interaktive Ebenen-Filter und 2,5D-Darstellung vertikaler Überlagerungen direkt in der Kartenansicht.
+- **Zeit-Animation / Zeitraffer-Ansicht (`J3`):** Visuelles Abspielen der historischen (und später geplanten) Gartenentwicklung direkt auf der Gartenkarte.
+- **Mehrpersonen-Kollaboration am selben Garten (`DEC-004`):** Einladung und Rechteverwaltung für *Mit-Gärtner (Editor)* und *Helfer / Gast (Read-Only + Fragen)*.
+- **Erweiterter Komfort & Proaktivität:** Automatisch vorgeschlagene Nachbeobachtungs-To-Dos bei Symptomen (`J5`, z. B. *„In 5 Tagen erneut prüfen“*) sowie optionale proaktive Erinnerungen/Benachrichtigungen (im MVP bleibt die Maßnahmenermittlung rein explizit ausgelöst).
+
+*(Dauerhaft Out of Scope bleiben die in [00-overview.md](./00-overview.md) Abschnitt 5 festgelegten Nicht-Ziele wie Vereinsverwaltung, Social Network, Shop, Voll-CAD, IoT-Steuerung und rechtsverbindliche Pflanzenschutz-Freigaben.)*
 
 ## 4. Randfälle & Grenzen
 
-_Noch zu erarbeiten im Spec-Workshop._
+### Local-First-Betrieb & Offline-Nutzung (`DEC-008`)
+- **Volle Offline-Nutzbarkeit der Kerndaten:** Alle statischen und historischen Daten des eigenen Gartens (Inventarisierung, Anlegen/Ändern von Elementen auf der Karte, Beobachtungen, Fotos am Element, To-Dos, Chronologie) werden primär lokal auf dem Endgerät gespeichert und müssen ohne Internetempfang uneingeschränkt funktionieren.
+- **Explizite Cloud-Synchronisation:** Sobald Internet verfügbar ist, kann der Nutzer seinen aktuellen lokalen Stand bewusst mit der Cloud synchronisieren. *(Technische Ausarbeitung zu Sync-Konflikten und Offline-Kartenkacheln folgt in Modul `04`, siehe `Q-002`.)*
+- **Klare Abgrenzung von Online-Funktionen:** Internetabhängige Zusatzfunktionen (LLM-Dialog, Maßnahmenermittlung, Foto-Erkennung, Wetterdaten, externe Pflanzendatenbanken) werden ohne Verbindung klar als Online-Funktion gekennzeichnet; lokal erfasste Inhalte und Fotos können später bei bestehendem Netz ausgewertet werden.
+
+### Ausfall oder Nichtverfügbarkeit externer Dienste (Graceful Degradation)
+- **Wetter-API nicht erreichbar:** Maßnahmenermittlung (`J2`) und Akuthilfe (`J5`) funktionieren weiterhin und stützen sich auf Jahreszeit, Geo-Standort, Bestand und Historie – mit transparentem Hinweis *„ohne aktuelle Wetterdaten“*.
+- **KI-/LLM-Dienst nicht erreichbar oder fehlerhaft:** Alle lokalen Kernfunktionen (Karte, Bestand, To-Dos, Beobachtungen, Fotos, Chronologie) bleiben uneingeschränkt nutzbar. Der Nutzer erhält eine klare Fehlermeldung, ohne dass bereits eingegebene Texte oder ausgewählte Fotos verloren gehen.
+
+### Lebensende von Pflanzen & Bereichen (Historie bewahren vs. Löschen)
+- **Standardfall – „Entfernt / Beendet“:** Stirbt eine Pflanze ab, wird ein Gehölz gerodet oder ist eine einjährige Gemüsekultur abgeerntet, wird das Element als **entfernt/beendet** markiert (mit Enddatum). Es verschwindet aus dem aktiven Ist-Bestand, bleibt aber inklusive Zeitraum in der Chronologie erhalten, damit Fruchtfolge- und Verlaufsanalysen über Jahre hinweg intakt bleiben.
+- **Ausnahmefall – Echtes Löschen:** Für versehentlich oder doppelt angelegte Einträge steht eine echte Löschfunktion mit expliziter Bestätigung zur Verfügung.
+
+### Unvollständiger Kontext, Mehrdeutigkeit & Zielkonflikte
+- **Fast leerer Garten / fehlende Standortfaktoren:** *BeetGeflüster* blockiert `J2` nicht, sondern gibt allgemeine saisonale Orientierung auf Basis von Standort/Ziel und fragt fehlende Angaben gezielt und niedrigschwellig nach.
+- **Widersprüchliche Gartenziele:** Stehen Ziele im Spannungsfeld (z. B. maximaler Ertrag vs. minimaler Pflegeaufwand), benennt *BeetGeflüster* den Zielkonflikt transparent und zeigt verständliche Abwägungsoptionen auf.
+- **Unscharfe oder mehrdeutige Fotos (`J5`):** Statt Scheinsicherheit zu erzeugen, weist *BeetGeflüster* Unsicherheiten klar aus, stellt 1–2 gezielte Rückfragen (z. B. Blattunterseite, Wuchshöhe, Geruch) oder bittet um ein schärferes Detailfoto.
+
+### Sicherheits- & Rechtsgrenzen
+- **Giftpflanzen & Essbarkeit:** Keine Verzehr-Freigabe; bei möglicher Verwechslungsgefahr mit giftigen Arten erfolgt ein deutlicher, prominenter Warnhinweis.
+- **Pflanzenschutz:** Keine rechtsverbindliche Freigabe oder Anwendungsempfehlung für chemische Pflanzenschutzmittel; Fokus liegt auf naturnaher Orientierung und verständlicher Aufklärung (`00-overview.md`).
+- **Rechtliche Rahmenbedingungen (z. B. Vogelschutz-/Schnittzeiten):** *BeetGeflüster* weist edukativ und unverbindlich auf typische regionale Schutzzeiten (z. B. starker Heckenschnitt im Frühjahr/Sommer) hin, ausdrücklich ohne Rechtsberatung.
 
 ## 5. Offene Punkte
 
