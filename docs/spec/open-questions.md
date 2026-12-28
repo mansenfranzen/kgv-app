@@ -3,7 +3,7 @@
 ## Offen
 | ID | Modul | Frage | Prio |
 | :--- | :--- | :--- | :--- |
-| – | – | _Aktuell keine offenen Fragen._ | – |
+| `Q-002` | `04-architecture-nfr.md` | Wie werden Sync-Konflikte (mehrere Geräte / spätere Mit-Gärtner) und Offline-Kartenkacheln im Local-First-Betrieb (`DEC-008`) technisch gelöst? | Hoch |
 
 ## Erledigt
 | ID | Modul | Frage | Klärung |
