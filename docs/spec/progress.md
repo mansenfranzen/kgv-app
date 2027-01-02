@@ -2,8 +2,8 @@
 
 ## Hier weitermachen
 - **Modul:** `02-domain-and-data.md`
-- **Nächster Punkt:** `02.1` – Fachglossar
-- **Einstieg:** Zentrale Fachbegriffe von *BeetGeflüster* (u. a. Garten, Bereich, Element, Schicht/Z-Ebene, Maßnahme, To-Do, Chronologie-Eintrag, Ziel, Standortfaktor, Synchronisationsstand) eindeutig definieren und abgrenzen.
+- **Nächster Punkt:** `02.2` – Entitäten & Beziehungen (ER-Diagramm)
+- **Einstieg:** Auf Basis des abgestimmten 13-Begriffe-Glossars (`02.1`, `DEC-009`) die zentralen Entitäten, Schlüsselattribute (inkl. 3-stufiger Vererbung von Zielen/Standortfaktoren, Aktivitäten mit Wiederholung/Zeitfenster, kuratierter & individueller „Warum“-Erklärungen sowie Local-First-Sync-Feldern) und Beziehungen als Mermaid-`erDiagram` ausarbeiten.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
@@ -21,7 +21,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 - [x] `01.4` Randfälle & Fehlerszenarien
 
 ### 02 – Fachmodell & Daten (`02-domain-and-data.md`)
-- [ ] `02.1` Fachglossar
+- [x] `02.1` Fachglossar
 - [ ] `02.2` Entitäten & Beziehungen (ER-Diagramm)
 - [ ] `02.3` Zustände & Lebenszyklen
 - [ ] `02.4` Fachregeln & Validierungen
@@ -47,6 +47,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | Fachmodell (`02`) | `02.1` | 13-Begriffe-Fachglossar einzeln durchgesprochen & in `02-domain-and-data.md` festgelegt (`DEC-009`: Zentralbegriff *Aktivität* inkl. Wiederholung/Zeitfenster, kuratierte + individuelle „Warum“-Erklärungen, 2-Rollen-Modell Owner/Gast, 3 Chronologie-Kategorien, 6 Z-Schichten, 3-stufige Standortfaktor-/Ziel-Vererbung); `00-overview.md` & `01-user-journeys.md` konsistent aktualisiert. | `spec/02-domain-glossary` |
 | 2026-12-28 | User-Journeys (`01`) | `01.3`, `01.4` | MVP vs. Backlog (`DEC-007`) sowie Randfälle, Lebensende-Historie & Local-First/Offline-Prinzip (`DEC-008`, `Q-002`) in `01-user-journeys.md` festgelegt; Modul `01` abgestimmt. | `spec/01-mvp-and-edge-cases` |
 | 2026-12-28 | User-Journeys (`01`) | `01.2` | Alle 5 Kern-User-Journeys (`J1`–`J5`) in `01-user-journeys.md` festgelegt (hybride Inventarisierung, explizite Maßnahmenermittlung → To-Do → Chronologie, Zeit-Animation, Planungsmodus, Erkennen & Akuthilfe). | `spec/01-user-journeys` |
 | 2026-12-24 | User-Journeys (`01`) | `01.1` | Benutzerrollen (Owner, Mit-Gärtner, Helfer) & Kern-Personas (*Lena*, *Markus*) in `01-user-journeys.md` festgehalten. | `spec/01-user-journeys` |
