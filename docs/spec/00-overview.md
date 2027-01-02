@@ -2,7 +2,7 @@
 
 - **Status:** Abgestimmt
 - **Letzte Aktualisierung:** 2027-01-02
-- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-009`, `DEC-010`
+- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-009`, `DEC-010`, `DEC-011`
 
 ## 1. Ausgangslage & Problemstellung
 
@@ -40,13 +40,13 @@
 ### Produktziele
 1. **Einfache Inventarisierung, Kartierung & zeitliche Abbildung:** Bestand, Objekte und die Entwicklung des eigenen Gartens über Saisons und Jahre hinweg niedrigschwellig digital erfassen – über georeferenzierte 2D-Flächen mit optionalen Z-Ebenen (`DEC-006`) ebenso wie frei im Dialog oder per Spracheingabe über den Agenten (`DEC-010`).
 2. **Kontext- & zielbezogene Orientierung und Bedienung im Dialog:** Priorisierte, konkrete nächste Aktivitäten erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Standortfaktoren, Witterung und persönliche Ziele – und sämtliche App-Funktionen API-First auch direkt per Agenten-Tool-Call steuern können (`DEC-010`).
-3. **Edukatives „Warum“-Verständnis:** Jede dokumentierte oder vorgeschlagene Aktivität vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge (über kuratierte Grundlagen und individuelle Erklärungen, `DEC-009`).
+3. **Edukatives Gartenwissen & Verständnis:** Jede dokumentierte oder vorgeschlagene Aktivität vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge (über kuratierte und individuelle Wissensbeiträge, `DEC-009`, `DEC-011`).
 4. **Übertragbarkeit als Multi-User-Produkt:** Langfristig offen für Einsteiger und ambitionierte Hobbygärtner mit ihren eigenen Gärten (`DEC-004`).
 
 ### Erfolgskriterien (nach der ersten Gartensaison)
 - **Geringe Erfassungshürde:** Ein typischer Garten (oder ein erster Teilbereich) lässt sich zügig und ohne Frust inventarisieren und im Alltag aktuell halten.
 - **Echter Alltagsnutzen:** Die App wird über eine gesamte Saison hinweg regelmäßig als erste Anlaufstelle für die Frage *„Was steht als Nächstes an?“* genutzt.
-- **Spürbarer Lerneffekt:** Durch die konsequenten „Warum“-Erklärungen bleiben Aktivitäten und Zusammenhänge im eigenen Garten nachhaltig im Gedächtnis und vertiefen das eigene Verständnis spürbar.
+- **Spürbarer Lerneffekt:** Durch die konsequenten Wissensbeiträge und nachvollziehbaren Begründungen bleiben Aktivitäten und Zusammenhänge im eigenen Garten nachhaltig im Gedächtnis und vertiefen das eigene Verständnis spürbar.
 
 ## 5. Nicht-Ziele (Out of Scope)
 
