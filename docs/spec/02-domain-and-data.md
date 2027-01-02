@@ -122,7 +122,80 @@ Alle synchronisierbaren Domänen-Entitäten (alle Entitäten außer global kurat
 
 ## 3. Zustände & Lebenszyklen
 
-_Noch zu erarbeiten im Spec-Workshop (bei Bedarf mit Mermaid `stateDiagram-v2`)._
+### 3.1 Bestandsstatus (`Area` & `GardenElement`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> active : Anlage im MVP
+    [*] --> planned : Anlage im Planungsmodus (nach MVP)
+    planned --> active : Umgesetzt / gepflanzt
+    planned --> [*] : Planung verworfen (geloescht)
+    active --> removed : Entfernen / Beenden (removed_at setzen)
+    removed --> active : Reaktivieren (removed_at leeren)
+```
+
+- **Standard-Lebensende (`active → removed`):** Abgestorbene, gerodete, abgeerntete oder zurückgebaute Elemente/Bereiche verlassen den aktiven Ist-Bestand, bleiben aber samt Zeitraum (`active_from` – `removed_at`) und zugehörigen `GardenEvent`-Einträgen im Verlauf für Fruchtfolge und Rückblick erhalten (`DEC-008`, `01.4`). Per Agenten-Tool-Call gilt dieser Übergang als **destruktiv** und erfordert immer eine explizite Bestätigung (`DEC-010`).
+- **Keine stille Zwangs-Kaskade bei `Area`:** Wird ein Bereich auf `removed` gesetzt, während noch aktive `GardenElement`-Einträge zugeordnet sind, entscheidet der Nutzer explizit (UI-Dialog bzw. Agenten-Bestätigung), ob die enthaltenen Elemente ebenfalls auf `removed` gesetzt oder aus dem Bereich gelöst werden (`area_id = NULL`, Status bleibt `active`).
+- **Reaktivierung (`removed → active`):** Erlaubt (z. B. wenn eine totgeglaubte Staude wieder austreibt oder der Status versehentlich gesetzt wurde). `removed_at` wird geleert; bestehende `GardenEvent`-Einträge im Verlauf bleiben unverändert erhalten.
+- **Echtes Löschen (`deleted_at`, Querschnitt):** Separater Ausnahmefall für versehentlich oder doppelt angelegte Einträge – niemals identisch mit `removed`, immer nur nach expliziter Bestätigung (setzt einen Sync-Tombstone `deleted_at` gemäß Abschnitt `2.2`).
+
+### 3.2 `Activity` & `ActivitySeries`
+
+```mermaid
+stateDiagram-v2
+    [*] --> suggested : Ermittlung (J2) / Dialog / Akuthilfe (J5)
+    [*] --> open : Manuell / Agent / neue Serien-Instanz
+    suggested --> open : Uebernehmen (optional als ActivitySeries)
+    suggested --> dismissed : Verwerfen (gemerkt)
+    open --> done : Abschliessen (+ GardenEvent, ggf. Folge-Instanz)
+    open --> dismissed : Auslassen / Verwerfen (ggf. Folge-Instanz)
+    done --> open : Rueckgaengig / Wiedereroeffnen
+    dismissed --> open : Wiedereroeffnen
+```
+
+- **Automatische Ereignis-Erzeugung (`open → done`):** Beim Abschließen wird `completed_at` gesetzt und automatisch ein verknüpftes `GardenEvent` der Kategorie `completed_activity` (mit denselben Zielbezügen) im Verlauf erzeugt.
+- **Wiederkehrende Serien (`ActivitySeries`):**
+  - Eine Serie trägt den zweizuständigen Schalter `is_active = true` *(aktiv)* ↔ `is_active = false` *(pausiert/beendet)*.
+  - Solange `is_active = true`, erzeugt sowohl das Abschließen (`open → done`) als auch das bewusste Auslassen (`open → dismissed`) einer Serien-Instanz automatisch die **nächste Zyklus-Instanz** im Status `open` für das folgende Zeitfenster (mit übernommenen Standard-Targets und Wissens-Links).
+  - Das Pausieren/Beenden einer Serie (`is_active = false`) stoppt die Erzeugung neuer Instanzen, erhält aber alle bestehenden Instanzen und `GardenEvent`-Einträge.
+- **Wiedereröffnen (`done → open`, `dismissed → open`):**
+  - Erlaubt für versehentliches Abhaken oder Verwerfen (`completed_at` bzw. `dismissed_at` wird geleert).
+  - Bei `done → open` wird das automatisch erzeugte `GardenEvent` zurückgenommen; wurden dort bereits manuell Notizen oder Fotos ergänzt, fragt die App nach, ob das Ereignis entfernt oder als eigenständiges Ereignis entkoppelt behalten werden soll.
+  - Um Duplikate zu vermeiden, wird beim Rückgängigmachen einer Serien-Instanz (`done → open` / `dismissed → open`) eine ggf. bereits erzeugte, noch unbearbeitete Folge-Instanz derselben Serie wieder zurückgenommen.
+
+### 3.3 `AgentAction` (API-First-Tool-Calling, `DEC-010`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> executed : read oder write erfolgreich
+    [*] --> failed : read oder write fehlgeschlagen
+    [*] --> pending_confirmation : destructive Tool-Call (DEC-010)
+    pending_confirmation --> executed : Nutzer bestaetigt
+    pending_confirmation --> failed : Ausfuehrung fehlgeschlagen
+    pending_confirmation --> rejected : Nutzer lehnt ab
+    executed --> undone : 1-Schritt-Undo (write / reversibel destructive)
+```
+
+- **`read`:** Wird direkt ausgeführt (`executed` oder `failed`); kein Undo erforderlich.
+- **`write` (Anlegen / Ergänzen / Aktualisieren):** Wird direkt ausgeführt (`executed` mit `before_snapshot`/`after_snapshot` und sichtbarer Änderungs-Zusammenfassung) oder schlägt bei Validierungsfehlern fehl (`failed`). Über **1-Schritt-Undo** (`executed → undone`, setzt `undone_at`) wird der Zustand vor der Aktion wiederhergestellt.
+- **`destructive` (`removed` setzen / echtes Löschen):** Startet **immer** in `pending_confirmation` und verändert niemals Daten vor einer expliziten Nutzer-Bestätigung (`confirmed_at`). Nach Ablehnung endet die Aktion in `rejected`; nach Bestätigung und Ausführung (`executed`) ist `executed → undone` möglich, sofern die Operation fachlich reversibel ist (z. B. `removed → active` oder Zurücknehmen eines Soft-Deletes).
+
+### 3.4 `SyncStatus` (Local-First & expliziter Cloud-Sync, `DEC-008`)
+
+```mermaid
+stateDiagram-v2
+    [*] --> local_only : Lokal angelegt (offline / ohne Konto)
+    local_only --> synced : Erster expliziter Cloud-Sync erfolgreich
+    synced --> pending_changes : Lokale Aenderung oder Soft-Delete
+    pending_changes --> synced : Expliziter Cloud-Sync ohne Konflikt
+    pending_changes --> conflict : Expliziter Cloud-Sync erkennt Versionskonflikt
+    conflict --> pending_changes : Lokal aufgeloest (Sync ausstehend)
+    conflict --> synced : Konflikt direkt abgeglichen
+```
+
+- **Kein automatischer Hintergrund-Abgleich:** Übergänge in Richtung `synced` oder `conflict` erfolgen ausschließlich bei einer **explizit ausgelösten** Synchronisation nach Konto-Anmeldung (sämtliche Gärten des Kontos inkl. `MediaAsset`-Dateien).
+- **Transiente Fehler:** Schlägt ein expliziter Sync wegen Netzverlust oder nicht erreichbarem Server fehl, verbleibt die Entität verlustfrei in `local_only` bzw. `pending_changes`, und die UI zeigt einen klaren Sync-Fehlerhinweis.
+- **Konfliktauflösung (`conflict`):** Wird ausgelöst, wenn `server_version` beim Sync von der lokal bekannten Basisversion abweicht (z. B. Zweitgerät oder später weiterer Owner). Die technische Konfliktauflösungs-Strategie wird in Modul `04` ausgearbeitet (`Q-002`).
 
 ## 4. Fachregeln & Validierungen
 
