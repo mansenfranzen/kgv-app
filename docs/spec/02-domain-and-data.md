@@ -1,6 +1,6 @@
 # 02 – Fachmodell, Glossar & Daten
 
-- **Status:** In Arbeit
+- **Status:** Abgestimmt
 - **Letzte Aktualisierung:** 2027-01-02
 - **Verwandte Entscheidungen:** `DEC-004`, `DEC-006`, `DEC-007`, `DEC-008`, `DEC-009`, `DEC-010`, `DEC-011`
 
@@ -199,7 +199,53 @@ stateDiagram-v2
 
 ## 4. Fachregeln & Validierungen
 
-_Noch zu erarbeiten im Spec-Workshop._
+Grundprinzip für alle Validierungen ist die klare Trennung zwischen **harten Invarianten** (blockierend – verhindern Datenkorruption, Rechteverletzungen und Sicherheitsverstöße) und **weichen Hinweisen** (tolerant gegenüber typischen Realwelt-Unschärfen im Garten).
+
+### 4.1 Pflichtfelder & strukturelle Invarianten *(hart blockierend)*
+- **Minimaler Garten-Start:** `Garden.name` darf nicht leer sein; jeder Garten besitzt genau ein Default-`GoalProfile` (`scope_type = garden`) mit mindestens einer Zielkategorie oder Freitext sowie genau einem priorisierten Hauptziel (`primary_goal`). Der Geo-Bezug (`geo_center` / `geo_boundary`) bleibt optional.
+- **Bereiche & Gartenelemente:** `Area.name` und `GardenElement.display_name` dürfen nicht leer sein. Bereiche sind strikt flach (keine Parent-Area-Verschachtelung). Ist `GardenElement.area_id` gesetzt, muss die referenzierte `Area` zu derselben `garden_id` gehören. `z_layer` akzeptiert ausschließlich die 6 festen Schichten (`root_bulb`, `ground`, `herb_bed`, `shrub`, `canopy`, `vertical_climbing`).
+- **Strikte Garten-Isolation:** Sämtliche Verknüpfungen innerhalb eines Gartens (`ActivityTarget`, `GardenEventTarget`, `Activity.series_id`, `MediaLink` auf Garten-Entitäten) müssen konsistent dieselbe `garden_id` referenzieren.
+- **Saubere Link-Integrität:**
+  - `ActivityTarget` und `ActivityKnowledgeLink` referenzieren jeweils eine `activity_id` **oder** eine `series_id` (nie beides leer).
+  - `ActivityTarget` und `GardenEventTarget` referenzieren jeweils entweder `area_id` **oder** `element_id` (nicht beides gleichzeitig). Ein fehlender Target-Eintrag bedeutet ausdrücklich **gesamter Garten**.
+- **Wissensbasis (`KnowledgeEntry`):** Bei `kind = curated_global` gilt zwingend `garden_id IS NULL` und strikter **Read-Only-Schutz** für Nutzer; bei `kind = individual_garden` ist `garden_id` verpflichtend.
+- **Dialog-Scope (MVP):** Im MVP existiert pro `Garden` genau ein Default-`GardenDialog` (`is_default = true`).
+
+### 4.2 3-stufige Vererbungsregeln (`Element > Bereich > Garten`)
+- **`SiteProfile` (Standortfaktoren):** Die effektiven Standortfaktoren eines Elements werden feldweise kaskadiert berechnet (`Element` überschreibt `Bereich`, `Bereich` überschreibt `Garten`). Leere Felder (`NULL`) erben transparent von der nächsthöheren Ebene.
+- **`GoalProfile` (Gartenziele):**
+  - Auf `garden`-Ebene gilt der Pflicht-Default (inkl. `primary_goal`).
+  - Auf `area`- und `element`-Ebene ergänzt `inheritance_mode = extend` die geerbten Zielkategorien (ein lokal gesetztes `primary_goal` überschreibt dabei die lokale Priorität); `inheritance_mode = override` ersetzt die geerbte Zielausrichtung für diesen Bereich bzw. dieses Element vollständig.
+- **Zielkonflikte:** Stehen Ziele im Spannungsfeld (z. B. maximaler Ertrag vs. minimaler Pflegeaufwand), priorisiert *BeetGeflüster* das jeweils wirksame `primary_goal` und benennt den Konflikt samt Abwägungsoptionen transparent.
+
+### 4.3 Zeit-, Aktivitäts- & Ereignisregeln
+- **Harte Zeit- & Kategorienregeln:**
+  - Bei Aktivitäten mit Zeitfenster gilt `window_end >= window_start` (sofern beide gesetzt sind).
+  - `Activity.status = done` setzt zwingend `completed_at` und erzeugt genau ein verknüpftes `GardenEvent` mit `category = completed_activity`.
+  - `Activity.status = dismissed` setzt zwingend `dismissed_at`.
+  - `ActivitySeries` benötigt eine gültige `recurrence_rule`.
+  - Erntefelder (`harvest_amount_note`, `harvest_quality`) sind ausschließlich bei `GardenEvent.category = harvest` zulässig.
+- **Saison-/Kontextbezogene Sperre bei verworfenen Vorschlägen (`dismissed`):**
+  - Verworfene Aktivitäten werden inklusive `dismissed_at` und optionalem `dismiss_reason` an den Kontext der Aktivitätenermittlung (`J2`) übergeben.
+  - In **derselben Saison bei unveränderter Lage** werden sie nicht erneut vorgeschlagen. Bei Beginn einer neuen Saison, geänderten Zielen/Standortbedingungen oder expliziter Nachfrage durch den Nutzer dürfen sie wieder vorgeschlagen werden *(sofern im Grund/Präferenz kein dauerhaftes Ablehnen vermerkt ist)*.
+- **Weiche Hinweise *(tolerant gegenüber Realwelt-Unschärfen)*:**
+  - Grobe und rückwirkende historische Zeitangaben (`date_precision = month | season | year`, z. B. *„Herbst 2024“*) sowie zeitliche Überschneidungen mit ungefähren Bestandszeiträumen (`active_from` / `removed_at`) werden nicht hart blockiert, sondern höchstens mit einem dezenten Plausibilitätshinweis begleitet.
+  - 2D-Geometrien von Bereichen oder Elementen (z. B. überhängende Baumkrone oder ein schattenwerfender Nachbarbaum am Zaun) dürfen leicht über `Garden.geo_boundary` hinausragen (optionaler Hinweis, kein harter Abbruch).
+
+### 4.4 Rollen-, Zugriffs- & API-First-/Agenten-Regeln (`DEC-004`, `DEC-009`, `DEC-010`)
+- **Identische Validierung für UI & Agent:** Sämtliche Lese-, Schreib- und Lösch-Operationen nutzen dieselbe API-First-Domänenschicht und erzwingen identische harte Invarianten – ungültige Agenten-Tool-Calls schlagen kontrolliert mit `AgentAction.status = failed` fehl.
+- **Owner-Schutz & Gast-Grenze:**
+  - Ein synchronisierter `Garden` darf niemals seinen letzten `owner` verlieren (Entfernen oder Herabstufen des letzten `owner` ist hart blockiert).
+  - Die Rolle `guest` darf ausschließlich `read`-Operationen und Dialog-Fragen ausführen; alle `write`- und `destructive`-Operationen (sowohl über UI als auch über Agenten-Tool-Calls) sind hart blockiert.
+- **Abgestufte Agenten-Absicherung:**
+  - Normale `write`-Tool-Calls werden direkt ausgeführt, müssen aber zwingend eine persistierte `AgentAction` inkl. `before_snapshot`, `after_snapshot` und `summary_text` für Transparenz und 1-Schritt-Undo erzeugen.
+  - `destructive`-Tool-Calls (`removed` setzen, echtes Löschen via `deleted_at`) sind ohne explizite Nutzer-Bestätigung (`confirmed_at`) hart blockiert.
+  - Bei mehrdeutigen Bezügen (z. B. zwei ähnlich benannte Beete oder unklare Spracheingabe) darf der Agent keine stillen Annahmen treffen, sondern muss gezielt nachfragen.
+
+### 4.5 Sicherheits-, Rechts- & Offline-Grenzen (`01.4`, `DEC-008`)
+- **Giftpflanzen & Essbarkeit:** Keine Verzehr-Freigabe; bei Pflanzenbestimmungen (`J5`) mit möglicher Verwechslungsgefahr zu giftigen Arten ist ein prominenter Warnhinweis verpflichtend, und Unsicherheiten sind stets transparent auszuweisen.
+- **Pflanzenschutz & Rechtshinweise:** Keine rechtsverbindliche Freigabe oder Anwendungsempfehlung für chemische Pflanzenschutzmittel; Hinweise auf regionale Schutzzeiten (z. B. Vogelschutz/Heckenschnitt) bleiben ausdrücklich unverbindlich edukativ.
+- **Local-First & Graceful Degradation:** Fehlende Netzverbindung blockiert ausschließlich Online-Funktionen (neue KI-Antworten, Foto-Analyse, Wetterdaten, expliziter Cloud-Sync), niemals lokale Lese- oder Schreiboperationen. Fehlender Geo-Bezug oder eine nicht erreichbare Wetter-API blockieren weder `J1` noch `J2`/`J5`, sondern führen lediglich zum transparenten Hinweis *„ohne aktuelle Wetterdaten“*.
 
 ## 5. Offene Punkte
 

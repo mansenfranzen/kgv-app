@@ -1,9 +1,9 @@
 # Fortschritt, Checkliste & Session-Historie
 
 ## Hier weitermachen
-- **Modul:** `02-domain-and-data.md`
-- **Nächster Punkt:** `02.4` – Fachregeln & Validierungen
-- **Einstieg:** Auf Basis von Glossar (`02.1`), ER-Modell (`02.2`) und Lebenszyklen (`02.3`) die konkreten Invarianten, Pflichtfelder, Vererbungsregeln (Ziele/Standortfaktoren), Zeitfenster-/Datierungsregeln, Sicherheits-/Rechtsgrenzen sowie API-First-/Tool-Validierungen in Abschnitt `4` von `02-domain-and-data.md` festlegen und damit Modul `02` abschließen.
+- **Modul:** `03-ux-and-screens.md`
+- **Nächster Punkt:** `03.1` – Informationsarchitektur & Navigation
+- **Einstieg:** Auf Basis der abgeschlossenen Module `00`–`02` (inkl. MVP-Schnitt `DEC-007`, Local-First & expliziter Sync `DEC-008`, zentraler *Aktivität* / *Gartenereignis* / *Wissensbasis* `DEC-009`/`DEC-011` und API-First-Dialog mit Spracheingabe `DEC-010`) die Hauptbereiche, Navigationsstruktur und Einstiegspunkte der App festlegen.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
@@ -24,7 +24,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 - [x] `02.1` Fachglossar
 - [x] `02.2` Entitäten & Beziehungen (ER-Diagramm)
 - [x] `02.3` Zustände & Lebenszyklen
-- [ ] `02.4` Fachregeln & Validierungen
+- [x] `02.4` Fachregeln & Validierungen
 
 ### 03 – UX & Screens (`03-ux-and-screens.md`)
 - [ ] `03.1` Informationsarchitektur & Navigation
@@ -47,6 +47,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | Fachmodell (`02`) | `02.4` | Fachregeln & Validierungen in `02-domain-and-data.md` festgelegt (harte Invarianten vs. weiche Realwelt-Hinweise, 3-stufige Vererbungslogik, saison-/kontextbezogene `dismissed`-Sperre, Rollen-/Agenten-Validierung & Sicherheits-/Offline-Grenzen); Modul `02` auf **Abgestimmt** gesetzt (`README.md` aktualisiert). | `spec/02-domain-rules` |
 | 2027-01-02 | Fachmodell (`02`) | `02.3` | 4 Zustandsautomaten (Mermaid `stateDiagram-v2`) & Übergangsregeln in `02-domain-and-data.md` ergänzt: Bestandsstatus (`Area`/`GardenElement` inkl. Reaktivierung & expliziter Wahl statt Zwangs-Kaskade), `Activity`/`ActivitySeries` (inkl. automatischer `GardenEvent`- & Folge-Instanz-Erzeugung sowie Undo-Rücknahme), `AgentAction` (`DEC-010`) und `SyncStatus` (`DEC-008`). | `spec/02-domain-lifecycles` |
 | 2027-01-02 | Fachmodell (`02`) & Wording (`00`–`02`) | `02.2`, `DEC-011` | ER-Diagramm & Entitäten-Katalog (15 Kern- + 4 Zuordnungsentitäten inkl. `ActivitySeries`, `0..n`-Targets, `AgentAction`, `MediaAsset`/`MediaLink`, 3-stufiger Vererbung & Local-First-Sync-Konvention) in `02-domain-and-data.md` ergänzt; Wording konsistent auf *Wissensbeitrag* (`KnowledgeEntry`) / *Wissensbasis* und *Gartenereignis* (`GardenEvent`) / *Verlauf* in `00`, `01`, `02` & `decisions.md` angepasst. | `spec/02-domain-er-model` |
 | 2027-01-02 | Querschnitt (`00`–`02`) | `DEC-010`, `Q-003` | API-First-Design & agentenbasierte Interaktion (Tool-Calling für alle App-Funktionen, abgestufte Schreib-/Lösch-Absicherung, Spracheingabe im MVP / Sprachausgabe im Backlog) in `decisions.md`, `00-overview.md`, `01-user-journeys.md`, `02-domain-and-data.md` & `open-questions.md` verankert. | `spec/api-first-agent-interaction` |
