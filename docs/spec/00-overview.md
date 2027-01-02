@@ -1,24 +1,24 @@
 # 00 – Überblick & Produktvision
 
 - **Status:** Abgestimmt
-- **Letzte Aktualisierung:** 2026-12-24
-- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`
+- **Letzte Aktualisierung:** 2027-01-02
+- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-009`
 
 ## 1. Ausgangslage & Problemstellung
 
 - **Kontext & Abgrenzung:** Trotz des ursprünglichen Projekt-/Repository-Namens *„KGV-App“* (neuer Arbeitstitel: **BeetGeflüster**, siehe `DEC-005`) richtet sich die Anwendung nicht an Kleingartenvereine, sondern an individuelle Gartenbesitzer – unabhängig davon, ob es sich um einen Kleingarten oder einen beliebigen privaten Garten handelt (siehe `DEC-003`).
-- **Überblicksverlust im Jahresverlauf:** In einem vielfältigen Garten mit vielen verschiedenen Pflanzen, Gewächsen und Objekten geht leicht der Überblick verloren, welche Pflegemaßnahmen wann im Jahr anstehen. Die Anforderungen unterscheiden sich stark je nach Art (z. B. Pflanz- und Erziehungsschnitt, Mulchen, Kleberinge anbringen, Umgraben, Düngen, Bewässerung).
+- **Überblicksverlust im Jahresverlauf:** In einem vielfältigen Garten mit vielen verschiedenen Pflanzen, Gewächsen und Objekten geht leicht der Überblick verloren, welche Pflege- und Gartenaktivitäten wann im Jahr anstehen. Die Anforderungen unterscheiden sich stark je nach Art (z. B. Pflanz- und Erziehungsschnitt, Mulchen, Kleberinge anbringen, Umgraben, Düngen, Bewässerung).
 - **Hohe Kontext- und Zielabhängigkeit:** Sinnvolle Pflege- und Gestaltungsentscheidungen hängen nicht nur von der einzelnen Pflanze ab, sondern auch vom Zusammenspiel im Garten, von lokalen Gegebenheiten (Bodenverhältnisse, Witterung) und von persönlichen Gartenzielen – etwa ein naturnaher, insektenfreundlicher Garten mit ganzjähriger Blüte, ein hoher Ertrag oder ein pflegeleichter Rückzugsraum.
-- **Zeitliche Dimension:** Ein Garten ist kein statischer Zustand, sondern verändert sich über Saisons und Jahre hinweg (z. B. Folgekulturen auf Beeten, durchgeführte Pflege- und Schnittmaßnahmen, Entwicklung von Pflanzen, Krankheitsverläufe). Ohne zeitliche Historie fehlt zentraler Kontext für spätere Entscheidungen.
+- **Zeitliche Dimension:** Ein Garten ist kein statischer Zustand, sondern verändert sich über Saisons und Jahre hinweg (z. B. Folgekulturen auf Beeten, erledigte Pflege- und Schnittaktivitäten, Entwicklung von Pflanzen, Krankheitsverläufe). Ohne zeitliche Historie fehlt zentraler Kontext für spätere Entscheidungen.
 - **Fehlende digitale Grundlage:** Ohne ein digitales Abbild des eigenen Gartens ist es aufwendig, konkrete situative Fragen fundiert zu beantworten (z. B. *„Was muss ich als Nächstes tun?“*, *„Was hat höchste Priorität?“*, *„Wie gestalte ich meinen Garten naturnäher?“*).
-- **Fehlendes Verständnis für Zusammenhänge (edukativer Bedarf):** Reine Checklisten oder isolierte Kalender-Erinnerungen bleiben schlecht im Gedächtnis. Gartenbesitzer möchten verstehen, **warum** eine Maßnahme zu einem bestimmten Zeitpunkt sinnvoll ist und welchem Nutzen sie dient – etwa warum ein Nussbaum im August geschnitten wird, eine Kiwi am Ende des Herbstes oder ein Apfelbaum je nach Ziel im Sommer (Wachstum bremsen) statt im Frühjahr (starken Austrieb anregen).
+- **Fehlendes Verständnis für Zusammenhänge (edukativer Bedarf):** Reine Checklisten oder isolierte Kalender-Erinnerungen bleiben schlecht im Gedächtnis. Gartenbesitzer möchten verstehen, **warum** eine Aktivität zu einem bestimmten Zeitpunkt sinnvoll ist und welchem Nutzen sie dient – etwa warum ein Nussbaum im August geschnitten wird, eine Kiwi am Ende des Herbstes oder ein Apfelbaum je nach Ziel im Sommer (Wachstum bremsen) statt im Frühjahr (starken Austrieb anregen).
 - **Kernansatz (zweistufig):**
   1. Den eigenen Garten zunächst als **digitalen Zwilling** (Zustand **und** zeitlicher Verlauf) inventarisieren und erfassen.
-  2. Sich darauf aufbauend im Dialog mit dem Garten austauschen, um priorisierte, kontext- und zielbezogene Empfehlungen zu erhalten – stets mit nachvollziehbarer Erklärung der dahinterliegenden biologischen und ökologischen Zusammenhänge.
+  2. Sich darauf aufbauend im Dialog mit dem Garten austauschen, um priorisierte, kontext- und zielbezogene Aktivitäten empfohlen zu bekommen – stets mit nachvollziehbarer Erklärung der dahinterliegenden biologischen und ökologischen Zusammenhänge.
 
 ## 2. Produktvision
 
-> *„Ein lebendiger digitaler Zwilling für den eigenen Garten, der Bestand und Entwicklung im zeitlichen Verlauf über Saisons und Jahre hinweg festhält, im Dialog konkrete und zielorientierte nächste Schritte empfiehlt – und dabei stets verständlich erklärt, warum Maßnahmen wirken und wie die Natur im Garten zusammenspielt.“*
+> *„Ein lebendiger digitaler Zwilling für den eigenen Garten, der Bestand und Entwicklung im zeitlichen Verlauf über Saisons und Jahre hinweg festhält, im Dialog konkrete und zielorientierte nächste Aktivitäten empfiehlt – und dabei stets verständlich erklärt, warum sie wirken und wie die Natur im Garten zusammenspielt.“*
 
 ## 3. Zielgruppe & Stakeholder
 
@@ -26,10 +26,10 @@
 - **Einsteiger:** Gartenbesitzer mit wenig Vorerfahrung, die ihren Garten unkompliziert inventarisieren möchten und ausgehend von ihren Zielen konkrete, verständlich erklärte Ideen für die nächsten sinnvollen Schritte suchen.
 - **Ambitionierte Hobbygärtner:** Gartenbesitzer mit bereits vielfältigem Bestand, die ihr Wissen und ihre Erfahrung gezielt vertiefen, komplexere Fragestellungen klären (z. B. Folgekulturen, Mischkultur/Verträglichkeit, Pflanzenkrankheiten) und konkrete Pflege- sowie Entwicklungspläne erstellen möchten.
 
-### Stakeholder & Produktperspektive (`DEC-004`)
+### Stakeholder & Produktperspektive (`DEC-004`, `DEC-009`)
 - **Initiator & Erstnutzer:** Der Projektinitiator selbst als ambitionierter Hobbygärtner (erster Praxiseinsatz / Dogfooding).
 - **Öffentliche Nutzerschaft (Zielbild):** Beliebige private Gartenbesitzer, die jeweils ihre eigenen Gärten in einem Multi-User-System verwalten.
-- **Mit-Gärtner am selben Garten (Perspektive nach MVP):** Mehrere Personen (z. B. Partner, Familie, Gieß-/Urlaubsvertretung), die gemeinsam Inhalte eines Gartens pflegen und Fragen an denselben Garten stellen können. Dies ist kein Muss für das MVP, wird aber im Datenmodell und in der Architektur von Beginn an mitgedacht.
+- **Gemeinsame Gartennutzung (Perspektive nach MVP):** Mehrere Personen (z. B. Partner/Familie als weitere *Owner* sowie Gieß-/Urlaubsvertretungen als *Gast*), die gemeinsam Inhalte eines Gartens nutzen und Fragen an denselben Garten stellen können. Dies ist kein Muss für das MVP, wird aber im Datenmodell und in der Architektur von Beginn an mitgedacht.
 
 ### Nicht-Zielgruppe
 - **Kleingartenvereine / Vorstände** als Verwaltungsorganisation (siehe `DEC-003`).
@@ -39,14 +39,14 @@
 
 ### Produktziele
 1. **Einfache Inventarisierung, Kartierung & zeitliche Abbildung:** Bestand, Objekte und die Entwicklung des eigenen Gartens über Saisons und Jahre hinweg niedrigschwellig digital erfassen – inklusive einfacher georeferenzierter 2D-Flächen und optionaler Höhen-/Z-Ebenen (`DEC-006`).
-2. **Kontext- & zielbezogene Orientierung im Dialog:** Priorisierte, konkrete nächste Schritte erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Boden-/Witterungsverhältnisse und persönliche Gartenziele (z. B. naturnah/insektenfreundlich, hoher Ertrag, pflegeleichter Rückzugsraum).
-3. **Edukatives „Warum“-Verständnis:** Jede dokumentierte oder vorgeschlagene Maßnahme vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge.
+2. **Kontext- & zielbezogene Orientierung im Dialog:** Priorisierte, konkrete nächste Aktivitäten erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Standortfaktoren, Witterung und persönliche Ziele (z. B. naturnah/insektenfreundlich, hoher Ertrag, pflegeleichter Rückzugsraum).
+3. **Edukatives „Warum“-Verständnis:** Jede dokumentierte oder vorgeschlagene Aktivität vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge (über kuratierte Grundlagen und individuelle Erklärungen, `DEC-009`).
 4. **Übertragbarkeit als Multi-User-Produkt:** Langfristig offen für Einsteiger und ambitionierte Hobbygärtner mit ihren eigenen Gärten (`DEC-004`).
 
 ### Erfolgskriterien (nach der ersten Gartensaison)
 - **Geringe Erfassungshürde:** Ein typischer Garten (oder ein erster Teilbereich) lässt sich zügig und ohne Frust inventarisieren und im Alltag aktuell halten.
 - **Echter Alltagsnutzen:** Die App wird über eine gesamte Saison hinweg regelmäßig als erste Anlaufstelle für die Frage *„Was steht als Nächstes an?“* genutzt.
-- **Spürbarer Lerneffekt:** Durch die konsequenten „Warum“-Erklärungen bleiben Maßnahmen und Zusammenhänge im eigenen Garten nachhaltig im Gedächtnis und vertiefen das eigene Verständnis spürbar.
+- **Spürbarer Lerneffekt:** Durch die konsequenten „Warum“-Erklärungen bleiben Aktivitäten und Zusammenhänge im eigenen Garten nachhaltig im Gedächtnis und vertiefen das eigene Verständnis spürbar.
 
 ## 5. Nicht-Ziele (Out of Scope)
 
