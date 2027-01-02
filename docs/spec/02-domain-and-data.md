@@ -2,7 +2,7 @@
 
 - **Status:** In Arbeit
 - **Letzte Aktualisierung:** 2027-01-02
-- **Verwandte Entscheidungen:** `DEC-004`, `DEC-006`, `DEC-007`, `DEC-008`, `DEC-009`, `DEC-010`
+- **Verwandte Entscheidungen:** `DEC-004`, `DEC-006`, `DEC-007`, `DEC-008`, `DEC-009`, `DEC-010`, `DEC-011`
 
 ## 1. Fachglossar
 
@@ -15,16 +15,110 @@
 | **Bereich (Zone)** | Gliedernde, **flache** Teilfläche innerhalb eines *Gartens* (z. B. *Hochbeet 2*, *Vorgarten*, *Obstbaumwiese*, *Kräuterspirale*). Keine Verschachtelung (räumliche Überlappung auf der Karte ist erlaubt). Die 2D-Kartenform (`DEC-006`) ist optional und jederzeit nachzeichenbar. Kann eigene *Ziele*, *Standortfaktoren* und optional eine *Schicht* tragen sowie *Gartenelemente* aufnehmen. |
 | **Gartenelement** | Konkretes Bestands-Objekt im Garten – entweder eine **Pflanze / Pflanzengruppe** (sowohl Einzelobjekt wie *Apfelbaum „Elstar“* als auch Gruppe/Fläche wie *Erdbeeren* mit optionaler Mengenangabe; auch vorläufig als *„unbekannter Strauch“* anlegbar und später verfeinerbar) oder eine pflege-/ökologierelevante **Struktur** (z. B. *Kompost*, *Regentonne*, *Teich*, *Trockenmauer*, *Nisthilfe*). *(Faustregel: Pflanzfläche für andere Pflanzen → Bereich; konkretes Objekt/Bepflanzung → Gartenelement.)* Zuordnung zu **0 oder 1 Bereich** (nie mehreren); 2D-Kartenform, *Schicht*, *Ziele* und *Standortfaktoren* sind optional. |
 | **Schicht (Z-Ebene)** | Optionales vertikales Einzel-Attribut am **Gartenelement** oder **Bereich** (`DEC-006`, `DEC-007`) zur Abbildung räumlicher Überlagerungen. Genau **6 feste Schichten**: *Wurzel-/Zwiebelschicht*, *Bodenschicht*, *Kraut- & Beet-Schicht*, *Strauchschicht*, *Baumkrone* sowie *Vertikal / Rank- & Hochbereich*. *(Die Bodenbeschaffenheit gehört ausdrücklich zu den Standortfaktoren, nicht zur Z-Schicht.)* Im MVP fachlich/dialogisch nutzbar; visuelle 2,5D-Kartenfilter folgen nach dem MVP. |
-| **Bestandsstatus** | Zeitliche Einordnung eines **Gartenelements** oder **Bereichs**: **Aktiv (Ist-Bestand)** *(MVP)*, **Entfernt / Beendet** *(MVP – abgestorben, gerodet, abgeerntet oder zurückgebaut; verlässt den aktiven Ist-Bestand, bleibt aber inklusive Zeitraum in der Chronologie für Fruchtfolge und Rückblick erhalten)* sowie **Geplant** *(Ausbaustufe 1 / Karten-Planungsmodus nach `DEC-007`, im Datenmodell bereits mitgedacht)*. |
-| **Garten-Dialog** | Kontextbezogenes, agentenfähiges Gespräch (Text, **Spracheingabe / Voice-to-Text** und optional Fotos) mit *BeetGeflüster* auf Basis von Bestand, Schicht, Chronologie, Standortfaktoren, Zielen und – sofern verfügbar – Wetterdaten. Dient sowohl zum Fragen & Erklären als auch zum **direkten Anlegen und Ändern von Gartendaten via API-First-Tool-Calling** (`DEC-010` – normales Anlegen/Ergänzen direkt mit transparenter Änderungs-Zusammenfassung & Undo/Korrektur; destruktive Aktionen nur nach expliziter Bestätigung). Im MVP gibt es **einen fortlaufenden Dialog pro Garten** *(mehrere thematische Threads sowie Sprachausgabe folgen nach dem MVP)*. Neue KI-Antworten sind eine Online-Funktion; bereits geführte Dialoge werden lokal gespeichert und sind **offline nachlesbar** (`DEC-008`). |
-| **„Warum“-Erklärung (Wissensbeitrag)** | Edukativer Wissenseintrag zu biologischen, ökologischen und gärtnerischen Zusammenhängen in zwei Ausprägungen (`DEC-009`): **Kuratiert (global)** – nutzerübergreifendes Grundlagenwissen (z. B. Wachstumsgesetze, Mulch-Arten, Kompost/Heißrotte & C:N-Verhältnis, Prinzipien des Obstbaumschnitts), das als fester Bestand **immer (auch offline)** verfügbar und im MVP direkt als eigene Nachschlageliste durchstöberbar ist; **Individuell (gartenspezifisch)** – aus Dialogen für den konkreten Bestand und Standort entstandene Begründung (z. B. Herbstschnitt bei Kiwi, Nussbaum vs. Apfelbaum), die zunächst privat für den Nutzer gilt *(und perspektivisch in den kuratierten Bestand einfließen kann)*. |
-| **Aktivität** | Zentraler, einheitlicher Fachbegriff (`DEC-009`) für alle gärtnerischen Handlungen (z. B. Schneiden, Mulchen, Kleberinge anbringen, Weißkalk streichen, Pflanzen, Roden, Beet abräumen) mit den Zuständen **Vorgeschlagen** *(aus expliziter Ermittlung `J2`, Dialog oder Akuthilfe `J5`)*, **Offen** *(vom Nutzer übernommen oder manuell angelegt)*, **Erledigt** *(fließt automatisch in die Chronologie)* und **Verworfen** *(gemerkt, damit es nicht sofort wieder vorgeschlagen wird)*. Im MVP sowohl **einmalig** als auch **wiederkehrend** (z. B. jährlich) mit konkretem Datum oder **flexiblem Zeitfenster** (z. B. *„Anfang Oktober bis Mitte November“*); Bezug auf Gartenelement, Bereich oder gesamten Garten; offline verwalt- und abhakbar; verknüpft mit individueller und/oder einer oder mehreren kuratierten *„Warum“-Erklärungen*. |
-| **Chronologie-Eintrag** | Datierter Verlaufseintrag am Gartenelement, Bereich oder gesamten Garten (vollständig **offline** erfass- und einsehbar nach `DEC-008`). Unterstützt neben dem aktuellen Datum auch **rückwirkende und grobe historische Zeitangaben** (z. B. *„Herbst 2024“*) zum Nachtragen bestehender Bestände und Vorjahreskulturen. Genau **3 Kategorien**: **Erledigte Aktivität** *(inkl. Pflanzen, Roden, Beet abräumen, Pflegeschritte)*, **Beobachtung** *(inkl. Austrieb, Blüte, Wuchs, Nützlinge, Wetterschäden sowie Symptome/Krankheiten/Befunde aus `J5`)* und **Ernte** *(Zeitpunkt, grobe Menge/Qualität, Notiz)*. |
+| **Bestandsstatus** | Zeitliche Einordnung eines **Gartenelements** oder **Bereichs**: **Aktiv (Ist-Bestand)** *(MVP)*, **Entfernt / Beendet** *(MVP – abgestorben, gerodet, abgeerntet oder zurückgebaut; verlässt den aktiven Ist-Bestand, bleibt aber inklusive Zeitraum im Verlauf für Fruchtfolge und Rückblick erhalten)* sowie **Geplant** *(Ausbaustufe 1 / Karten-Planungsmodus nach `DEC-007`, im Datenmodell bereits mitgedacht)*. |
+| **Garten-Dialog** | Kontextbezogenes, agentenfähiges Gespräch (Text, **Spracheingabe / Voice-to-Text** und optional Fotos) mit *BeetGeflüster* auf Basis von Bestand, Schicht, Verlauf (Gartenereignissen), Standortfaktoren, Zielen und – sofern verfügbar – Wetterdaten. Dient sowohl zum Fragen & Erklären als auch zum **direkten Anlegen und Ändern von Gartendaten via API-First-Tool-Calling** (`DEC-010` – normales Anlegen/Ergänzen direkt mit transparenter Änderungs-Zusammenfassung & Undo/Korrektur; destruktive Aktionen nur nach expliziter Bestätigung). Im MVP gibt es **einen fortlaufenden Dialog pro Garten** *(mehrere thematische Threads sowie Sprachausgabe folgen nach dem MVP)*. Neue KI-Antworten sind eine Online-Funktion; bereits geführte Dialoge werden lokal gespeichert und sind **offline nachlesbar** (`DEC-008`). |
+| **Wissensbeitrag (Gartenwissen)** | Edukativer Eintrag in der **Wissensbasis** zu biologischen, ökologischen und gärtnerischen Zusammenhängen („Warum“, „Wie“ und Wirkprinzipien) in zwei Ausprägungen (`DEC-009`, `DEC-011`): **Kuratiert (global)** – nutzerübergreifendes Grundlagenwissen (z. B. Wachstumsgesetze, Mulch-Arten, Kompost/Heißrotte & C:N-Verhältnis, Prinzipien des Obstbaumschnitts), das als fester Bestand **immer (auch offline)** verfügbar und im MVP direkt als eigene Nachschlageliste durchstöberbar ist; **Individuell (gartenspezifisch)** – aus Dialogen für den konkreten Bestand und Standort entstandener Wissensbeitrag (z. B. Herbstschnitt bei Kiwi, Nussbaum vs. Apfelbaum), der zunächst privat für den Nutzer gilt *(und perspektivisch in den kuratierten Bestand einfließen kann)*. |
+| **Aktivität** | Zentraler, einheitlicher Fachbegriff (`DEC-009`) für alle gärtnerischen Handlungen (z. B. Schneiden, Mulchen, Kleberinge anbringen, Weißkalk streichen, Pflanzen, Roden, Beet abräumen) mit den Zuständen **Vorgeschlagen** *(aus expliziter Ermittlung `J2`, Dialog oder Akuthilfe `J5`)*, **Offen** *(vom Nutzer übernommen oder manuell angelegt)*, **Erledigt** *(erzeugt automatisch ein Gartenereignis im Verlauf)* und **Verworfen** *(gemerkt, damit es nicht sofort wieder vorgeschlagen wird)*. Im MVP sowohl **einmalig** als auch **wiederkehrend** (z. B. jährlich über eine `ActivitySeries`-Vorlage mit konkreter Instanz pro Zyklus, `DEC-011`) mit konkretem Datum oder **flexiblem Zeitfenster** (z. B. *„Anfang Oktober bis Mitte November“*); Bezug auf **0..n** Bereiche/Gartenelemente (leer = gesamter Garten); offline verwalt- und abhakbar; verknüpft mit individuellen und/oder kuratierten *Wissensbeiträgen*. |
+| **Gartenereignis (Ereignis)** | Datierter Eintrag über etwas, das im Garten passiert ist – bezogen auf **0..n** Bereiche/Gartenelemente (leer = gesamter Garten; vollständig **offline** erfass- und einsehbar nach `DEC-008`, `DEC-011`). Die zeitliche Übersicht aller Gartenereignisse bildet den **Verlauf** (Chronologie). Unterstützt neben dem genauen Datum auch **rückwirkende und grobe historische Zeitangaben** (z. B. *„Herbst 2024“*) zum Nachtragen bestehender Bestände und Vorjahreskulturen. Genau **3 Kategorien**: **Erledigte Aktivität** *(inkl. Pflanzen, Roden, Beet abräumen, Pflegeschritte)*, **Beobachtung** *(inkl. Austrieb, Blüte, Wuchs, Nützlinge, Wetterschäden sowie Symptome/Krankheiten/Befunde aus `J5`)* und **Ernte** *(Zeitpunkt, grobe Menge/Qualität, Notiz)*. |
 | **Synchronisationsstand** | Abgleichstatus zwischen primärer lokaler Speicherung auf dem Endgerät und optionaler Cloud-Speicherung (`DEC-008`), z. B. *Nur lokal*, *Synchronisiert*, *Lokale Änderungen offen* oder *Sync-Fehler / Konflikt*. Die Synchronisation erfolgt **immer nur explizit** durch den Nutzer und gleicht nach Konto-Anmeldung **sämtliche Gärten des Kontos inklusive Fotos** ab. |
 
-## 2. Zentrale Entitäten & Beziehungen
+## 2. Zentrale Entitäten & Beziehungen (`DEC-011`)
 
-_Noch zu erarbeiten im Spec-Workshop (bei Bedarf mit Mermaid `erDiagram`)._
+### 2.1 ER-Diagramm
+
+```mermaid
+erDiagram
+    UserAccount ||--o{ GardenMembership : "hat"
+    Garden ||--o{ GardenMembership : "erteilt Rolle"
+
+    Garden ||--o{ Area : "gliedert sich in"
+    Garden ||--o{ GardenElement : "enthaelt"
+    Area |o--o{ GardenElement : "nimmt auf (0..1)"
+
+    Garden ||--|{ GoalProfile : "Default und Overrides"
+    Garden ||--o{ SiteProfile : "Default und Overrides"
+
+    Garden ||--o{ ActivitySeries : "plant wiederkehrend"
+    ActivitySeries |o--o{ Activity : "erzeugt Zyklus-Instanz"
+    Garden ||--o{ Activity : "hat"
+    Activity ||--o{ ActivityTarget : "bezieht sich auf (0..n)"
+    ActivitySeries ||--o{ ActivityTarget : "bezieht sich auf (0..n)"
+    Area |o--o{ ActivityTarget : "Ziel (optional)"
+    GardenElement |o--o{ ActivityTarget : "Ziel (optional)"
+
+    Garden ||--o{ GardenEvent : "protokolliert"
+    Activity |o--o| GardenEvent : "erzeugt bei Erledigung"
+    GardenEvent ||--o{ GardenEventTarget : "bezieht sich auf (0..n)"
+    Area |o--o{ GardenEventTarget : "Ziel (optional)"
+    GardenElement |o--o{ GardenEventTarget : "Ziel (optional)"
+
+    Garden |o--o{ KnowledgeEntry : "individuell (NULL = global)"
+    Activity ||--o{ ActivityKnowledgeLink : "verlinkt"
+    ActivitySeries ||--o{ ActivityKnowledgeLink : "verlinkt"
+    KnowledgeEntry ||--o{ ActivityKnowledgeLink : "vermittelt Wissen"
+
+    Garden ||--o{ GardenDialog : "fuehrt (MVP: 1)"
+    GardenDialog ||--o{ DialogMessage : "enthaelt"
+    DialogMessage ||--o{ AgentAction : "protokolliert Tool-Call"
+
+    Garden ||--o{ MediaAsset : "speichert Fotos"
+    MediaAsset ||--o{ MediaLink : "verknuepft wiederverwendbar"
+```
+
+### 2.2 Gemeinsame Local-First- & Sync-Konvention (`DEC-008`)
+
+Alle synchronisierbaren Domänen-Entitäten (alle Entitäten außer global kuratierten `KnowledgeEntry`-Einträgen mit `kind = curated_global`, die über die App/Wissensbasis ausgeliefert werden) führen einheitliche Metadaten:
+
+| Feld | Typ / Werte | Zweck |
+| :--- | :--- | :--- |
+| `id` | `uuid` (lokal generierbar, z. B. UUIDv7) | Eindeutige ID ohne Server-Abhängigkeit (vollständig offline anlegbar) |
+| `created_at` / `updated_at` | `datetime` (UTC) | Änderungszeitpunkt & Sortierung |
+| `deleted_at` | `datetime` (nullable) | Soft-Delete / Tombstone für saubere Sync-Übertragung bei echtem Löschen |
+| `sync_status` | `local_only` \| `synced` \| `pending_changes` \| `conflict` | Sichtbarer Abgleichstatus zwischen Gerät und Cloud |
+| `local_version` / `server_version` | `int` | Optimistische Konflikterkennung beim expliziten Cloud-Sync *(Detailkonzept in `04`, siehe `Q-002`)* |
+
+### 2.3 Entitäten-Katalog
+
+#### Konto & Zugriff
+| Entität | Fachbegriff | Zentrale Attribute | Beziehungen & Hinweise |
+| :--- | :--- | :--- | :--- |
+| **`UserAccount`** | Nutzerkonto | `id`, `email`, `display_name`, `created_at` | Beim lokalen Erststart **optional** (`DEC-008`, `DEC-009`); erforderlich erst bei explizitem Cloud-Sync oder späteren Freigaben. |
+| **`GardenMembership`** | Gartenmitglied & Rolle | `id`, `garden_id`, `user_id`, `role` (`owner` \| `guest`) | `n:m` zwischen `UserAccount` und `Garden`. Unterstützt mehrere gleichberechtigte `owner` sowie perspektivisch `guest` (*Read-Only + Fragen*, `DEC-004`, `DEC-009`). Im rein lokalen Modus agiert das Gerät als impliziter `owner`. |
+
+#### Garten-Struktur, Raummodell & 3-stufige Vererbung
+| Entität | Fachbegriff | Zentrale Attribute | Beziehungen & Hinweise |
+| :--- | :--- | :--- | :--- |
+| **`Garden`** | Garten | `id`, `name`, `geo_center` (optional), `geo_boundary` (optional, 2D-Polygon), `notes` | Genau **eine zusammenhängende Fläche**. Geo-Bezug ist zu Beginn optional und schaltet Karten- und Wetterbezug frei (`DEC-006`, `DEC-009`). |
+| **`Area`** | Bereich (Zone) | `id`, `garden_id`, `name`, `geometry_2d` (optional: Kreis/Oval/Rechteck/Freiform), `z_layer` (optional, 6 feste Werte), `inventory_status` (`active` \| `removed` \| `planned`), `active_from`, `removed_at`, `planned_period`, `notes` | **Flach** (keine Verschachtelung von Bereichen); räumliche Überlappung auf der 2D-Karte ist erlaubt. |
+| **`GardenElement`** | Gartenelement | `id`, `garden_id`, `area_id` (nullable), `element_type` (`plant_single` \| `plant_group` \| `structure`), `display_name`, `common_name`, `botanical_name`, `cultivar`, `external_species_ref`, `quantity_note`, `geometry_2d` (optional), `z_layer` (optional, 6 feste Werte), `inventory_status` (`active` \| `removed` \| `planned`), `active_from`, `active_from_precision`, `removed_at`, `planned_period`, `notes` | Gehört zu genau 1 `Garden` und zu **0 oder 1** `Area`. Botanische/Sorten-Angaben liegen direkt als optionale Attribute am Element (`DEC-011`), sodass provisorische Namen (*„unbekannter Strauch“*) und schrittweise Verfeinerung ohne starren Arten-Katalog funktionieren. `z_layer`-Werte: `root_bulb`, `ground`, `herb_bed`, `shrub`, `canopy`, `vertical_climbing`. |
+| **`GoalProfile`** | Gartenziel | `id`, `garden_id`, `scope_type` (`garden` \| `area` \| `element`), `area_id` (nullable), `element_id` (nullable), `goal_categories` (Liste), `primary_goal` (1 priorisiertes Hauptziel), `free_text`, `inheritance_mode` (`override` \| `extend`) | **3-stufige Vererbung:** Auf `garden`-Ebene als Default verpflichtend (inkl. 1 `primary_goal`); auf `area`- und `element`-Ebene optional als Ergänzung (`extend`) oder Überschreibung (`override`). |
+| **`SiteProfile`** | Standortfaktor | `id`, `garden_id`, `scope_type` (`garden` \| `area` \| `element`), `area_id` (nullable), `element_id` (nullable), `soil_type`, `soil_ph`, `soil_note`, `sun_exposure`, `moisture`, `wind_microclimate`, `notes` | **3-stufige Vererbung:** Jedes gesetzte Feld überschreibt die übergeordnete Ebene (`Element > Bereich > Garten`). Klar getrennt von `z_layer` und dynamischen Wetterdaten. |
+
+#### Aktivitäten, Wiederholungen & Verlauf (Gartenereignisse)
+| Entität | Fachbegriff | Zentrale Attribute | Beziehungen & Hinweise |
+| :--- | :--- | :--- | :--- |
+| **`ActivitySeries`** | Wiederkehrende Aktivitäts-Vorlage | `id`, `garden_id`, `title`, `description`, `recurrence_rule` (z. B. jährlich/saisonal/Intervall), `window_template` (z. B. *Anfang Oktober – Mitte November*), `is_active` | Vorlage für wiederkehrende saisonale Aufgaben (`DEC-009`, `DEC-011`). Erzeugt pro Zyklus eine konkrete `Activity`-Instanz, sodass einzelne Jahre angepasst, erledigt oder ausgelassen werden können, ohne die Serie zu verändern. |
+| **`Activity`** | Aktivität | `id`, `garden_id`, `series_id` (nullable), `title`, `description`, `status` (`suggested` \| `open` \| `done` \| `dismissed`), `priority`, `due_date` (optional), `window_start`, `window_end`, `window_label`, `source` (`explicit_discovery` \| `dialog` \| `acute_help` \| `manual` \| `series`), `completed_at`, `dismissed_at`, `dismiss_reason` | Konkrete einmalige oder aus einer Serie abgeleitete Aktivität. Unterstützt konkretes Datum **oder** flexibles Zeitfenster. Beim Abschließen (`done`) entsteht automatisch ein verknüpftes `GardenEvent` der Kategorie `completed_activity`. |
+| **`ActivityTarget`** | Aktivitäts-Zielbezug | `id`, `activity_id` (nullable), `series_id` (nullable), `area_id` (nullable), `element_id` (nullable) | Flexible **`0..n`-Zielzuordnung** innerhalb desselben Gartens (`DEC-011`): kein Eintrag = gesamter Garten; 1 Eintrag = Standardfall; mehrere Einträge = Sammel-Aktivität (z. B. *„alle 3 Obstbäume kalken“*). |
+| **`GardenEvent`** | Gartenereignis | `id`, `garden_id`, `category` (`completed_activity` \| `observation` \| `harvest`), `activity_id` (nullable, `1:0..1`), `title`, `notes`, `occurred_at`, `date_precision` (`exact` \| `month` \| `season` \| `year`), `date_label` (z. B. *„Herbst 2024“*), `harvest_amount_note`, `harvest_quality` | Einzelnes Ereignis im Gartenleben (`DEC-011`). Die zeitlich sortierte Liste aller `GardenEvent`-Einträge bildet den **Verlauf** (Chronologie) für Garten, Bereich oder Element. Unterstützt rückwirkende und grobe historische Datierungen. |
+| **`GardenEventTarget`** | Ereignis-Zielbezug | `id`, `event_id`, `area_id` (nullable), `element_id` (nullable) | Flexible **`0..n`-Zielzuordnung** innerhalb desselben Gartens (leer = gesamter Garten, z. B. *„erster Spätfrost“*; 1..n = konkrete Bereiche/Elemente). |
+
+#### Wissensbasis & Medien
+| Entität | Fachbegriff | Zentrale Attribute | Beziehungen & Hinweise |
+| :--- | :--- | :--- | :--- |
+| **`KnowledgeEntry`** | Wissensbeitrag | `id`, `kind` (`curated_global` \| `individual_garden`), `garden_id` (NULL bei `curated_global`), `title`, `summary`, `content_md`, `topic_tags`, `source_message_id` (optional) | Zweistufige **Wissensbasis (Gartenwissen)** (`DEC-009`, `DEC-011`): globale kuratierte Grundlagen sind immer offline verfügbar und direkt durchstöberbar; individuelle Beiträge entstehen gartenspezifisch (z. B. aus Dialogen). |
+| **`ActivityKnowledgeLink`** | Wissens-Verknüpfung | `activity_id` (nullable), `series_id` (nullable), `knowledge_entry_id` | `n:m`-Zuordnung: Eine Aktivität (oder Serie) kann gleichzeitig auf mehrere kuratierte Grundlagenbeiträge und individuelle Wissensbeiträge verweisen. |
+| **`MediaAsset`** | Foto / Medium | `id`, `garden_id`, `local_uri`, `remote_uri` (optional), `mime_type`, `captured_at`, `caption` | Speichert Fotos primär lokal (`local_uri`) und gleicht sie beim expliziten Cloud-Sync mit `remote_uri` ab (`DEC-008`, `DEC-009`). |
+| **`MediaLink`** | Medien-Verknüpfung | `id`, `media_id`, `target_type` (`garden` \| `area` \| `element` \| `event` \| `dialog_message`), `target_id`, `is_cover`, `sort_order` | Macht Fotos ohne Binär-Duplikate wiederverwendbar – z. B. kann ein in `J5` im Dialog hochgeladenes Foto direkt zusätzlich an das erkannte `GardenElement` und das gespeicherte `GardenEvent` (*Beobachtung*) gehängt werden. |
+
+#### Garten-Dialog & Agenten-Aktionen (`DEC-010`)
+| Entität | Fachbegriff | Zentrale Attribute | Beziehungen & Hinweise |
+| :--- | :--- | :--- | :--- |
+| **`GardenDialog`** | Garten-Dialog | `id`, `garden_id`, `title`, `is_default` | Im MVP genau **1 fortlaufender Dialog** pro Garten (`is_default = true`); die `1:n`-Beziehung bereitet spätere thematische Threads ohne Schema-Bruch vor (`DEC-009`). |
+| **`DialogMessage`** | Dialog-Nachricht | `id`, `dialog_id`, `sender` (`user` \| `assistant` \| `system`), `input_mode` (`text` \| `voice_transcript`), `content`, `weather_context_available`, `created_at` | Lokal gespeichert und offline nachlesbar (`DEC-008`). Bildet Text- wie auch Spracheingaben (`DEC-010`) sowie Foto-Anhänge (via `MediaLink`) ab. |
+| **`AgentAction`** | Agenten-Aktion (Tool-Call) | `id`, `message_id`, `tool_name`, `action_class` (`read` \| `write` \| `destructive`), `status` (`executed` \| `pending_confirmation` \| `undone` \| `rejected` \| `failed`), `target_entity_type`, `target_entity_id`, `summary_text`, `before_snapshot`, `after_snapshot`, `confirmed_at`, `undone_at` | Persistiert API-First-Tool-Calls des Agenten am Dialogverlauf (`DEC-010`, `DEC-011`). Liefert die Datengrundlage für transparente Änderungs-Zusammenfassungen (auch offline nachlesbar), explizite Bestätigungen bei destruktiven Aktionen und 1-Schritt-Undo. |
+
+*(Hinweis zur API-First-Fähigkeit `DEC-010`: Alle Schreib- und Lese-Operationen auf diesen Entitäten laufen über dieselbe typisierte Domänen-/Command-Schicht für UI und Agenten-Tool-Calling; der konkrete Tool-Katalog folgt in Modul `04.3`, siehe `Q-003`.)*
 
 ## 3. Zustände & Lebenszyklen
 

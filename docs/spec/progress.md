@@ -2,8 +2,8 @@
 
 ## Hier weitermachen
 - **Modul:** `02-domain-and-data.md`
-- **Nächster Punkt:** `02.2` – Entitäten & Beziehungen (ER-Diagramm)
-- **Einstieg:** Auf Basis des abgestimmten 13-Begriffe-Glossars (`02.1`, `DEC-009`) die zentralen Entitäten, Schlüsselattribute (inkl. 3-stufiger Vererbung von Zielen/Standortfaktoren, Aktivitäten mit Wiederholung/Zeitfenster, kuratierter & individueller „Warum“-Erklärungen sowie Local-First-Sync-Feldern) und Beziehungen als Mermaid-`erDiagram` ausarbeiten.
+- **Nächster Punkt:** `02.3` – Zustände & Lebenszyklen
+- **Einstieg:** Auf Basis des ER-Modells (`02.2`, `DEC-011`) die Zustandsautomaten (Mermaid `stateDiagram-v2`) und Übergänge für Bestandsstatus (`Area`/`GardenElement`), `Activity` (inkl. `ActivitySeries` & automatischer `GardenEvent`-Erzeugung), `AgentAction` (`DEC-010`) sowie `SyncStatus` (`DEC-008`) ausarbeiten.
 
 ## Checkliste
 Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprungen (mit Grund)
@@ -22,7 +22,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 
 ### 02 – Fachmodell & Daten (`02-domain-and-data.md`)
 - [x] `02.1` Fachglossar
-- [ ] `02.2` Entitäten & Beziehungen (ER-Diagramm)
+- [x] `02.2` Entitäten & Beziehungen (ER-Diagramm)
 - [ ] `02.3` Zustände & Lebenszyklen
 - [ ] `02.4` Fachregeln & Validierungen
 
@@ -47,6 +47,7 @@ Legende: `[ ]` Offen · `[~]` In Arbeit · `[x]` Abgestimmt · `[-]` Übersprung
 ## Session-Historie
 | Datum | Fokus | Punkte | Ergebnis / Verweise | Branch |
 | :--- | :--- | :--- | :--- | :--- |
+| 2027-01-02 | Fachmodell (`02`) & Wording (`00`–`02`) | `02.2`, `DEC-011` | ER-Diagramm & Entitäten-Katalog (15 Kern- + 4 Zuordnungsentitäten inkl. `ActivitySeries`, `0..n`-Targets, `AgentAction`, `MediaAsset`/`MediaLink`, 3-stufiger Vererbung & Local-First-Sync-Konvention) in `02-domain-and-data.md` ergänzt; Wording konsistent auf *Wissensbeitrag* (`KnowledgeEntry`) / *Wissensbasis* und *Gartenereignis* (`GardenEvent`) / *Verlauf* in `00`, `01`, `02` & `decisions.md` angepasst. | `spec/02-domain-er-model` |
 | 2027-01-02 | Querschnitt (`00`–`02`) | `DEC-010`, `Q-003` | API-First-Design & agentenbasierte Interaktion (Tool-Calling für alle App-Funktionen, abgestufte Schreib-/Lösch-Absicherung, Spracheingabe im MVP / Sprachausgabe im Backlog) in `decisions.md`, `00-overview.md`, `01-user-journeys.md`, `02-domain-and-data.md` & `open-questions.md` verankert. | `spec/api-first-agent-interaction` |
 | 2027-01-02 | Fachmodell (`02`) | `02.1` | 13-Begriffe-Fachglossar einzeln durchgesprochen & in `02-domain-and-data.md` festgelegt (`DEC-009`: Zentralbegriff *Aktivität* inkl. Wiederholung/Zeitfenster, kuratierte + individuelle „Warum“-Erklärungen, 2-Rollen-Modell Owner/Gast, 3 Chronologie-Kategorien, 6 Z-Schichten, 3-stufige Standortfaktor-/Ziel-Vererbung); `00-overview.md` & `01-user-journeys.md` konsistent aktualisiert. | `spec/02-domain-glossary` |
 | 2026-12-28 | User-Journeys (`01`) | `01.3`, `01.4` | MVP vs. Backlog (`DEC-007`) sowie Randfälle, Lebensende-Historie & Local-First/Offline-Prinzip (`DEC-008`, `Q-002`) in `01-user-journeys.md` festgelegt; Modul `01` abgestimmt. | `spec/01-mvp-and-edge-cases` |
