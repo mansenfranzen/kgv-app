@@ -2,7 +2,7 @@
 
 - **Status:** Abgestimmt
 - **Letzte Aktualisierung:** 2027-01-02
-- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-009`
+- **Verwandte Entscheidungen:** `DEC-003`, `DEC-004`, `DEC-005`, `DEC-006`, `DEC-009`, `DEC-010`
 
 ## 1. Ausgangslage & Problemstellung
 
@@ -12,9 +12,9 @@
 - **Zeitliche Dimension:** Ein Garten ist kein statischer Zustand, sondern verändert sich über Saisons und Jahre hinweg (z. B. Folgekulturen auf Beeten, erledigte Pflege- und Schnittaktivitäten, Entwicklung von Pflanzen, Krankheitsverläufe). Ohne zeitliche Historie fehlt zentraler Kontext für spätere Entscheidungen.
 - **Fehlende digitale Grundlage:** Ohne ein digitales Abbild des eigenen Gartens ist es aufwendig, konkrete situative Fragen fundiert zu beantworten (z. B. *„Was muss ich als Nächstes tun?“*, *„Was hat höchste Priorität?“*, *„Wie gestalte ich meinen Garten naturnäher?“*).
 - **Fehlendes Verständnis für Zusammenhänge (edukativer Bedarf):** Reine Checklisten oder isolierte Kalender-Erinnerungen bleiben schlecht im Gedächtnis. Gartenbesitzer möchten verstehen, **warum** eine Aktivität zu einem bestimmten Zeitpunkt sinnvoll ist und welchem Nutzen sie dient – etwa warum ein Nussbaum im August geschnitten wird, eine Kiwi am Ende des Herbstes oder ein Apfelbaum je nach Ziel im Sommer (Wachstum bremsen) statt im Frühjahr (starken Austrieb anregen).
-- **Kernansatz (zweistufig):**
-  1. Den eigenen Garten zunächst als **digitalen Zwilling** (Zustand **und** zeitlicher Verlauf) inventarisieren und erfassen.
-  2. Sich darauf aufbauend im Dialog mit dem Garten austauschen, um priorisierte, kontext- und zielbezogene Aktivitäten empfohlen zu bekommen – stets mit nachvollziehbarer Erklärung der dahinterliegenden biologischen und ökologischen Zusammenhänge.
+- **Kernansatz (zweistufig, agenten- & API-First-fähig):**
+  1. Den eigenen Garten zunächst als **digitalen Zwilling** (Zustand **und** zeitlicher Verlauf) inventarisieren und erfassen – klassisch per Karte/UI **oder** reibungsarm im natürlichen Dialog bzw. per Spracheingabe wie mit einem persönlichen Agenten, ohne starres Formulargerüst (`DEC-010`).
+  2. Sich darauf aufbauend im Dialog mit dem Garten austauschen, um priorisierte, kontext- und zielbezogene Aktivitäten empfohlen zu bekommen – stets mit nachvollziehbarer Erklärung der dahinterliegenden biologischen und ökologischen Zusammenhänge – und Änderungen direkt über den Agenten vornehmen zu lassen.
 
 ## 2. Produktvision
 
@@ -38,8 +38,8 @@
 ## 4. Ziele & Erfolgskriterien
 
 ### Produktziele
-1. **Einfache Inventarisierung, Kartierung & zeitliche Abbildung:** Bestand, Objekte und die Entwicklung des eigenen Gartens über Saisons und Jahre hinweg niedrigschwellig digital erfassen – inklusive einfacher georeferenzierter 2D-Flächen und optionaler Höhen-/Z-Ebenen (`DEC-006`).
-2. **Kontext- & zielbezogene Orientierung im Dialog:** Priorisierte, konkrete nächste Aktivitäten erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Standortfaktoren, Witterung und persönliche Ziele (z. B. naturnah/insektenfreundlich, hoher Ertrag, pflegeleichter Rückzugsraum).
+1. **Einfache Inventarisierung, Kartierung & zeitliche Abbildung:** Bestand, Objekte und die Entwicklung des eigenen Gartens über Saisons und Jahre hinweg niedrigschwellig digital erfassen – über georeferenzierte 2D-Flächen mit optionalen Z-Ebenen (`DEC-006`) ebenso wie frei im Dialog oder per Spracheingabe über den Agenten (`DEC-010`).
+2. **Kontext- & zielbezogene Orientierung und Bedienung im Dialog:** Priorisierte, konkrete nächste Aktivitäten erhalten (*„Was ist jetzt am wichtigsten?“*), abgestimmt auf Bestand, Historie, Standortfaktoren, Witterung und persönliche Ziele – und sämtliche App-Funktionen API-First auch direkt per Agenten-Tool-Call steuern können (`DEC-010`).
 3. **Edukatives „Warum“-Verständnis:** Jede dokumentierte oder vorgeschlagene Aktivität vermittelt nachvollziehbar Grund, Nutzen und die dahinterliegenden biologischen und ökologischen Zusammenhänge (über kuratierte Grundlagen und individuelle Erklärungen, `DEC-009`).
 4. **Übertragbarkeit als Multi-User-Produkt:** Langfristig offen für Einsteiger und ambitionierte Hobbygärtner mit ihren eigenen Gärten (`DEC-004`).
 
